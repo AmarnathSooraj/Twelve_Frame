@@ -122,7 +122,7 @@ export default function AmbientVideo({
             type="button"
             onClick={toggle}
             aria-label={`${action} ${label}`}
-            className={`group flex items-center gap-3 rounded-full border border-ink/20 bg-ground/45 px-4 py-2.5 font-mono text-[12px] uppercase tracking-[0.18em] text-ink/75 backdrop-blur-md transition-colors hover:border-ink/40 hover:text-ink ${controlsClassName}`}
+            className={`group flex items-center gap-3 rounded-full border border-ink/20 bg-ground/45 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink/75 backdrop-blur-md transition-colors hover:border-ink/40 hover:text-ink ${controlsClassName}`}
           >
             <span className="grid h-5 w-5 place-items-center rounded-full bg-ink/10">
               {playing ? (
@@ -139,7 +139,7 @@ export default function AmbientVideo({
             ) : null}
           </button>
         ) : null
-      ) : (
+      ) : controls ? (
         <button
           type="button"
           onClick={toggle}
@@ -152,7 +152,7 @@ export default function AmbientVideo({
             <Play className="h-3 w-3 fill-current" />
           )}
         </button>
-      )}
+      ) : null}
 
       {variant === 'background' ? (
         <div className="absolute inset-x-0 bottom-0 h-px bg-ink/10" aria-hidden="true">

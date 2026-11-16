@@ -2,106 +2,67 @@ import { ArrowUpRight } from 'lucide-react'
 import AmbientVideo from '../../components/AmbientVideo'
 import SectionHeading from '../../components/SectionHeading'
 import Reveal from '../../components/Reveal'
+import Button from '../../components/Button'
+import { Link } from '../../lib/router'
+import { projects } from '../../content/work'
 
-const projects = [
-  {
-    title: 'Northwind',
-    category: 'Launch film',
-    year: '2026',
-    detail: 'One shoot. Every format, in a week.',
-    src: '/media/work-northwind.mp4',
-    poster: '/media/work-northwind.jpg',
-    desktopRatio: 'md:aspect-[16/10]',
-  },
-  {
-    title: 'Lumen',
-    category: 'Brand campaign',
-    year: '2025',
-    detail: 'Portrait series for a fragrance house.',
-    src: '/media/work-lumen.mp4',
-    poster: '/media/work-lumen.jpg',
-    desktopRatio: 'md:aspect-[4/5]',
-  },
-  {
-    title: 'Halcyon',
-    category: 'Studio film',
-    year: '2026',
-    detail: 'Two days with the crew, in and out of the studio.',
-    src: '/media/work-halcyon.mp4',
-    poster: '/media/work-halcyon.jpg',
-    desktopRatio: 'md:aspect-square',
-  },
-  {
-    title: 'Arcadia',
-    category: 'Product film',
-    year: '2025',
-    detail: 'One idea, nine markets, one fortnight.',
-    src: '/media/work-arcadia.mp4',
-    poster: '/media/work-arcadia.jpg',
-    desktopRatio: 'md:aspect-[16/9]',
-  },
-  {
-    title: 'Solstice',
-    category: 'Location film',
-    year: '2024',
-    detail: 'A location study shot across the high desert.',
-    src: '/media/work-solstice.mp4',
-    poster: '/media/work-solstice.jpg',
-    desktopRatio: 'md:aspect-[3/4]',
-  },
-]
+const featured = projects.slice(0, 3)
 
-function ProjectCard({ project, index }) {
-  return (
-    <article className="group relative overflow-hidden transition-colors duration-500 hover:z-10">
+function ProjectCard({ project }) {
+  const badge = project.badge ?? (project.slug ? 'Case study' : 'Concept')
+  const inner = (
+    <article className="group relative h-full overflow-hidden rounded-2xl border border-ink/10">
       <AmbientVideo
-        src={project.src}
-        poster={project.poster}
-        label={`${project.title} — ${project.category}`}
-        className={`aspect-[16/10] ${project.desktopRatio} on-dark`}
-        videoClassName="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
+        src={project.video}
+        poster={project.media}
+        label={`${project.title} — ${project.kind}`}
+        className="aspect-[4/5] h-full on-dark"
+        controls={!project.slug}
+        videoClassName="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
         controlsClassName="absolute right-4 top-4 z-20"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ground via-ground/40 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-ground/45 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ground via-ground/35 to-transparent"
         />
 
         <div className="relative flex h-full flex-col justify-between p-5 sm:p-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-ink/15 bg-ground/45 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/75">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <span className="rounded-full border border-ink/15 bg-ground/45 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/75">
-              {project.year}
+          <div className="flex items-center justify-between gap-3">
+            <span
+              className={`rounded-full border bg-ground/45 px-3 py-1 font-mono text-xs uppercase tracking-[0.18em] ${
+                project.slug
+                  ? 'border-teal/30 text-teal'
+                  : 'border-ink/15 text-ink/60'
+              }`}
+            >
+              {badge}
             </span>
           </div>
 
-          <div className="flex items-end justify-between gap-4">
-            <div className="min-w-0">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/60">
-                {project.category}
-              </span>
-              <h3 className="mt-2 font-display text-xl font-medium leading-tight tracking-[-0.035em] text-ink transition-colors duration-300 group-hover:text-teal sm:text-2xl">
+          <div>
+            <p className="font-mono text-xs uppercase leading-relaxed tracking-[0.16em] text-ink/55">
+              {project.label}
+            </p>
+            <div className="mt-3 flex items-end justify-between gap-4">
+              <h3 className="font-display text-2xl font-medium leading-tight tracking-[-0.04em] text-ink transition-colors duration-300 group-hover:text-teal">
                 {project.title}
               </h3>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/20 bg-ground/45 text-ink/80 transition-all duration-300 group-hover:border-teal group-hover:bg-teal group-hover:text-ground">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
             </div>
-
-            <a
-              href="#contact"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/20 bg-ground/45 text-ink/80 transition-all duration-300 hover:border-teal hover:bg-teal hover:text-ground group-hover:border-teal group-hover:bg-teal group-hover:text-ground"
-              aria-label={`View the ${project.title} project`}
-            >
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
           </div>
         </div>
       </AmbientVideo>
     </article>
+  )
+
+  if (!project.slug) return inner
+
+  return (
+    <Link href={project.slug} className="block h-full" aria-label={`Read about ${project.title}`}>
+      {inner}
+    </Link>
   )
 }
 
@@ -109,30 +70,42 @@ export default function Work() {
   return (
     <section
       id="work"
-      className="section-light scroll-mt-24 border-t border-ink/10 px-6 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-32"
+      className="scroll-mt-24 border-t border-ink/10 px-6 py-20 sm:px-8 sm:py-24 lg:px-0 lg:py-32"
     >
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="lg:mx-auto lg:w-full lg:max-w-[90%] lg:px-10">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <Reveal>
           <SectionHeading
-            index="01"
-            eyebrow="Work"
-            title="Recent works."
-            description="Recent films, shot and cut end-to-end in-house."
-            tone="light"
+            title="Recent works"
+            description="A selection of original films and client projects. Each label says what it was for, how long it runs and where it played."
           />
+        </Reveal>
+        <Reveal delay={100}>
+          <Link
+            href="/work/"
+            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-ink/60 transition-colors hover:text-teal"
+          >
+            <span className="link-draw">See all works</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
         </Reveal>
       </div>
 
-      <div className="mt-14 columns-1 gap-3 md:columns-2 lg:columns-3 lg:mt-20">
-        {projects.map((project, index) => (
-          <Reveal
-            key={project.title}
-            delay={index * 80}
-            className="mb-3 break-inside-avoid"
-          >
-            <ProjectCard project={project} index={index} />
+      <div className="mt-12 grid gap-3 sm:mt-16 md:grid-cols-2 lg:grid-cols-3">
+        {featured.map((project, index) => (
+          <Reveal key={project.title} delay={index * 80}>
+            <ProjectCard project={project} />
           </Reveal>
         ))}
+      </div>
+
+      <Reveal delay={140}>
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <Button href="/work/" variant="outline">
+            All works
+          </Button>
+        </div>
+      </Reveal>
       </div>
     </section>
   )
