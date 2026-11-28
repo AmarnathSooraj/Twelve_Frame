@@ -35,30 +35,28 @@ export default function PageHeader({
       ) : null}
       <div
         aria-hidden="true"
-       className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-teal/10 blur-[120px]"
+       className="pointer-events-none absolute -right-24 top-10 hidden h-56 w-56 rounded-full bg-teal/10 blur-[70px] sm:block"
       />
       <div
-       className={`relative mx-auto w-full px-6 pb-12 sm:px-8 sm:pb-12 lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10 lg:pb-14 ${
-          image ? 'pt-32 sm:pt-40 lg:pt-44' : 'pt-24 sm:pt-28 lg:pt-32'
-        } ${className}`}
+       className={`relative mx-auto w-full px-6 pb-14 sm:px-8 sm:pb-12 lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10 lg:pb-14 ${image ? 'pt-32 sm:pt-40 lg:pt-44' : 'pt-24 sm:pt-28 lg:pt-32'} ${className}`}
       >
        <div className="grid gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
           <ContentTag className="min-w-0 lg:col-span-8">
             <div>
-              <h1 className={`max-w-4xl text-balance font-display ${headingSize} font-medium leading-[0.98] tracking-[-0.055em] text-ink`}>
+              <h1 className={`max-w-4xl text-balance font-display ${headingSize} font-medium leading-[1.08] tracking-[-0.035em] text-ink sm:leading-[0.98] sm:tracking-[-0.055em]`}>
                 {title}
               </h1>
             </div>
             {intro ? (
               <div>
-               <p className={`mt-2.5 sm:mt-4 max-w-2xl text-pretty ${introSize} leading-relaxed ${light ? 'text-ink/70' : 'text-ink/60'}`}>
+               <p className={`mt-4 max-w-2xl text-pretty ${introSize} leading-relaxed sm:mt-5 ${light ? 'text-ink/70' : 'text-ink/60'}`}>
                   {intro}
                 </p>
               </div>
             ) : null}
             {children ? (
               <div>
-               <div className="mt-3 sm:mt-5 flex flex-wrap items-center gap-4">{children}</div>
+               <div className="mt-5 flex flex-wrap items-center gap-4 sm:mt-6">{children}</div>
               </div>
             ) : null}
           </ContentTag>

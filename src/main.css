@@ -60,7 +60,6 @@
 @layer base {
     html {
         font-size: 16px;
-        scroll-behavior: smooth;
         -webkit-text-size-adjust: 100%;
     }
 
@@ -71,7 +70,6 @@
             radial-gradient(ellipse 60rem 42rem at 8% -8%, rgba(92, 225, 230, 0.11), transparent 72%),
             radial-gradient(ellipse 48rem 36rem at 96% 14%, rgba(255, 122, 89, 0.055), transparent 74%),
             linear-gradient(165deg, #061219 0%, #0a1d25 48%, #061219 100%);
-        background-attachment: fixed;
         font-family: var(--font-main);
         letter-spacing: 0.01em;
         -webkit-font-smoothing: antialiased;
@@ -176,31 +174,23 @@
     .glass {
         background: linear-gradient(145deg, rgba(237, 247, 247, 0.075), rgba(237, 247, 247, 0.02));
         border: 1px solid rgba(237, 247, 247, 0.12);
-        -webkit-backdrop-filter: blur(20px) saturate(135%);
-        backdrop-filter: blur(20px) saturate(135%);
+        -webkit-backdrop-filter: blur(10px) saturate(120%);
+        backdrop-filter: blur(10px) saturate(120%);
         box-shadow: 0 12px 40px rgba(3, 12, 17, 0.18), inset 0 1px 0 rgba(237, 247, 247, 0.06);
     }
 
     .glass-soft {
         background: linear-gradient(145deg, rgba(237, 247, 247, 0.045), rgba(237, 247, 247, 0.012));
         border: 1px solid rgba(237, 247, 247, 0.085);
-        -webkit-backdrop-filter: blur(14px) saturate(125%);
-        backdrop-filter: blur(14px) saturate(125%);
+        -webkit-backdrop-filter: blur(8px) saturate(115%);
+        backdrop-filter: blur(8px) saturate(115%);
         box-shadow: inset 0 1px 0 rgba(237, 247, 247, 0.04);
     }
 
-    /* Full-width page bands. Cards inside keep their own glass; this frosts the
-       section itself over the page gradient. The top border stays in markup. */
+    /* Full-width page bands. One flat colour everywhere; cards keep their own
+       glass. No backdrop-filter: large frosted bands are expensive to paint. */
     .glass-section {
-        background: linear-gradient(
-            150deg,
-            rgba(237, 247, 247, 0.055),
-            rgba(237, 247, 247, 0.015) 60%,
-            rgba(6, 18, 25, 0.06)
-        );
-        -webkit-backdrop-filter: blur(16px) saturate(125%);
-        backdrop-filter: blur(16px) saturate(125%);
-        box-shadow: inset 0 1px 0 rgba(237, 247, 247, 0.035);
+        background: var(--color-primary);
     }
 
     /* Teal-edged variant for primary actions. */
@@ -222,6 +212,16 @@
         border-color: rgba(92, 225, 230, 0.3);
         background: linear-gradient(145deg, rgba(237, 247, 247, 0.065), rgba(92, 225, 230, 0.02));
         box-shadow: inset 0 1px 0 rgba(237, 247, 247, 0.07);
+    }
+}
+
+/* Backdrop filters are the most expensive paint on phones; the translucent
+   fills still read as glass without them. */
+@media (max-width: 767px) {
+    .glass,
+    .glass-soft {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
     }
 }
 

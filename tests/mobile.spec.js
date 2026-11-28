@@ -45,7 +45,7 @@ for (const { path, name } of routes) {
   })
 }
 
-test('page sections use a frosted glass surface', async ({ page }) => {
+test('page sections share one flat background colour', async ({ page }) => {
   for (const { path } of routes) {
     await page.goto(path)
 
@@ -56,16 +56,99 @@ test('page sections use a frosted glass surface', async ({ page }) => {
       elements.map((element) => {
         const style = getComputedStyle(element)
         return {
+          color: style.backgroundColor,
+          image: style.backgroundImage,
           backdrop: style.backdropFilter,
-          background: style.backgroundImage,
+        }
+      }),
+    )
+
+    expect(
+      new Set(styles.map((style) => style.color)).size,
+      `${path} has inconsistent section colours`,
+    ).toBe(1)
+
+    for (const style of styles) {
+      expect(style.image, `${path} has a section gradient`).toBe('none')
+      expect(style.backdrop, `${path} has a section backdrop filter`).toBe('none')
+    }
+  }
+})
+
+test('page sections have no divider borders', async ({ page }) => {
+  for (const { path } of routes) {
+    await page.goto(path)
+
+    const styles = await page.locator('#main .glass-section').evaluateAll((elements) =>
+      elements.map((element) => {
+        const style = getComputedStyle(element)
+        return {
+          top: style.borderTopWidth,
+          bottom: style.borderBottomWidth,
+          shadow: style.boxShadow,
         }
       }),
     )
 
     for (const style of styles) {
-      expect(style.backdrop).toContain('blur')
-      expect(style.background).toContain('gradient')
+      expect(style.top, `${path} has a top border`).toBe('0px')
+      expect(style.bottom, `${path} has a bottom border`).toBe('0px')
+      expect(style.shadow, `${path} has an inset highlight`).toBe('none')
     }
+  }
+})
+
+test('page headers keep their images and the hero keeps its video', async ({ page }) => {
+  await page.goto('/pricing/')
+  await expect(page.locator('#main header img')).toHaveAttribute(
+    'src',
+    '/media/mars-opposition.jpg',
+  )
+
+  await page.goto('/')
+  const heroVideo = page.locator('#top video')
+  await expect(heroVideo).toHaveAttribute('src', '/media/Mars%20Opposition_V5.mp4')
+  await expect(heroVideo).toHaveAttribute('poster', '/media/mars-opposition.jpg')
+})
+
+test('page headings and their content have breathing room on mobile', async ({ page }) => {
+  await page.goto('/pricing/')
+
+  const metrics = await page.evaluate(() => {
+    const heading = document.querySelector('#main header h1')
+    const intro = document.querySelector('#main header p')
+    const action = document.querySelector('#main header a')
+    const style = getComputedStyle(heading)
+    const box = (element) => element.getBoundingClientRect()
+
+    return {
+      leading: Number.parseFloat(style.lineHeight) / Number.parseFloat(style.fontSize),
+      introGap: box(intro).top - box(heading).bottom,
+      actionGap: box(action).top - box(intro).bottom,
+    }
+  })
+
+  expect(metrics.leading).toBeGreaterThanOrEqual(1.05)
+  expect(metrics.introGap).toBeGreaterThanOrEqual(14)
+  expect(metrics.actionGap).toBeGreaterThanOrEqual(14)
+})
+
+test('services page cards are generously sized on mobile', async ({ page }) => {
+  await page.goto('/services/')
+
+  const cards = page.locator('#main section a[href^="/services/"]')
+  expect(await cards.count()).toBe(4)
+
+  const metrics = await cards.evaluateAll((elements) =>
+    elements.map((element) => ({
+      height: element.getBoundingClientRect().height,
+      padding: Number.parseFloat(getComputedStyle(element).paddingTop),
+    })),
+  )
+
+  for (const card of metrics) {
+    expect(card.height, 'service card is too short').toBeGreaterThanOrEqual(383)
+    expect(card.padding, 'service card has too little padding').toBeGreaterThanOrEqual(24)
   }
 })
 

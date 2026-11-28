@@ -52,7 +52,7 @@ function FooterLink({ href, children, external = false }) {
 
 export default function Footer() {
   return (
-    <footer className="glass-soft px-6 py-12 sm:px-8 lg:px-10 lg:py-16">
+    <footer className="glass-section px-6 py-12 sm:px-8 lg:px-10 lg:py-16">
       <div className="mx-auto w-full max-w-[1440px]">
         <div className="grid gap-10 md:grid-cols-3 md:gap-10">
           <div>

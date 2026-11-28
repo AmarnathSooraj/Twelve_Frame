@@ -17,13 +17,13 @@ export default function SectionHeading({
 
   return (
     <Tag className={`flex max-w-3xl min-w-0 flex-col ${alignment} ${className}`}>
-      <h2 className={`text-balance font-display ${fontSize['3xl']} ${fontSize['sm:4xl']} font-medium leading-[1.04] tracking-[-0.045em] text-ink`}>
+      <h2 className={`text-balance font-display ${fontSize['3xl']} ${fontSize['sm:4xl']} font-medium leading-[1.12] tracking-[-0.03em] text-ink sm:leading-[1.04] sm:tracking-[-0.045em]`}>
         {title}
       </h2>
 
       {description ? (
         <p
-         className={`mt-2.5 sm:mt-4 max-w-xl text-pretty ${fontSize.sm} leading-relaxed ${fontSize['sm:lg']} ${light ? 'text-ink/70' : 'text-ink/55' }`}
+         className={`mt-4 max-w-xl text-pretty ${fontSize.sm} leading-relaxed sm:mt-5 ${fontSize['sm:lg']} ${light ? 'text-ink/70' : 'text-ink/55' }`}
         >
           {description}
         </p>

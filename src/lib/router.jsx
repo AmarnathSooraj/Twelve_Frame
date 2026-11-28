@@ -4,6 +4,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
 } from 'react'
@@ -42,7 +43,7 @@ export function RouterProvider({ children }) {
     }
   }, [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (typeof window === 'undefined') return undefined
 
     if (location.hash) {
@@ -62,7 +63,7 @@ export function RouterProvider({ children }) {
       return () => window.cancelAnimationFrame(frame)
     }
 
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     return undefined
   }, [location.path, location.hash])
 

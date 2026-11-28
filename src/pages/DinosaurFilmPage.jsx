@@ -17,7 +17,7 @@ const facts = [
 function Block({ title, children }) {
   return (
     <div>
-     <section className="glass-section border-t border-ink/10 pt-8 sm:pt-10 lg:pt-12">
+     <section className="glass-section pt-8 sm:pt-10 lg:pt-12">
         <h2 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.04em] text-ink`}>
           {title}
         </h2>
@@ -34,7 +34,7 @@ export default function DinosaurFilmPage() {
     <>
       <Seo
         title="A dinosaur film for a small solar business | Twelve Frame"
-        description="How a small solar company in [TOWN], Tamil Nadu got a brand film with dinosaurs: AI video for small businesses, made in [X] days on a small budget."
+        description="How a small solar company in Tamil Nadu got a brand film with dinosaurs: AI video for small businesses, made on a small budget."
         path="/work/dinosaur-film/"
         image="/media/mars-opposition.jpg"
         type="article"

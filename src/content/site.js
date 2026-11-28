@@ -19,8 +19,10 @@ export const site = {
   // TODO: confirm the partner's name (brief uses [Radha] once, [PARTNER NAME] later).
   partner: 'Radha',
   founder: 'Bijesh Narayanan',
-  founderPhoto: '/media/bijesh.jpg',
-  partnerPhoto: '/media/radha.jpg',
+  // Portraits are not supplied yet; empty sources let the About page show the
+  // initials fallback without firing 404 requests on every visit.
+  founderPhoto: '',
+  partnerPhoto: '',
   founderLinkedIn: 'https://www.linkedin.com/in/bijeshnarayanan/',
   partnerLinkedIn: '#',
   calendly: 'https://calendly.com/bijeshnarayanan/30min',
@@ -45,6 +47,9 @@ export const site = {
 }
 
 export const whatsappHref = site.whatsappHref || '/contact/'
+
+export const isPlaceholder = (value) =>
+  typeof value === 'string' && /\[[^\]]+\]/.test(value)
 
 export const navLinks = [
   { label: 'Works', href: '/work/' },

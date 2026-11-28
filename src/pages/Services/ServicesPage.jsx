@@ -30,14 +30,14 @@ title="AI video production services"
         </Button>
       </PageHeader>
 
-     <section className="glass-section border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+     <section className="glass-section px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
        <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
-         <Reveal className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:gap-6" stagger={0.08}>
+         <Reveal className="grid gap-5 sm:gap-6 sm:grid-cols-2 lg:gap-6" stagger={0.08}>
             {services.map((service) => (
               <div key={service.slug}>
                 <Link
                   href={service.slug}
-                 className="group relative flex h-full min-h-[20rem] flex-col justify-end overflow-hidden glass-soft glass-hover rounded-2xl p-5 transition-all duration-500 hover:-translate-y-1 hover:border-teal/40 sm:min-h-[22rem] sm:p-6"
+                 className="group relative flex h-full min-h-[24rem] flex-col justify-end overflow-hidden glass-soft glass-hover rounded-2xl p-6 transition-all duration-500 hover:-translate-y-1 hover:border-teal/40 sm:min-h-[26rem] sm:p-8"
                 >
                   <img
                     src={service.media}
@@ -51,15 +51,15 @@ title="AI video production services"
                     className="absolute inset-0 bg-gradient-to-t from-ground/85 via-ground/40 to-transparent"
                   />
                  <div className="relative mb-auto flex items-start justify-end">
-                   <span className="grid h-10 w-10 place-items-center glass rounded-full text-ink/60 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-teal/50 group-hover:text-teal">
+                   <span className="grid h-11 w-11 place-items-center glass rounded-full text-ink/60 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-teal/50 group-hover:text-teal">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
                   <div className="relative">
-                    <h2 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.04em] text-ink ${fontSize['sm:3xl']}`}>
+                    <h2 className={`font-display ${fontSize.xl} font-medium leading-tight tracking-[-0.04em] text-ink ${fontSize['sm:2xl']}`}>
                       {service.title}
                     </h2>
-                   <p className={`mt-3 max-w-md ${fontSize.sm} leading-relaxed text-ink/65`}>
+                   <p className={`mt-3 max-w-md ${fontSize.xs} leading-relaxed text-ink/65`}>
                       {service.short}
                     </p>
                    <div className={`mt-2.5 sm:mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink/10 pt-3 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/40`}>
@@ -73,7 +73,7 @@ title="AI video production services"
           </Reveal>
 
           <Reveal>
-           <div className="mt-4 sm:mt-6 glass-soft glass-hover grid gap-4 sm:gap-6 rounded-2xl px-6 py-7 sm:px-8 lg:grid-cols-12 lg:items-center">
+           <div className="mt-5 sm:mt-6 glass-soft glass-hover grid gap-4 sm:gap-6 rounded-2xl px-6 py-10 sm:px-8 sm:py-12 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
                 <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink ${fontSize['sm:3xl']}`}>
                   White-label AI video production

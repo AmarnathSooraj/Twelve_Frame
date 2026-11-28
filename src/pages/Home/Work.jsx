@@ -18,7 +18,7 @@ function ProjectCard({ project }) {
         poster={project.media}
         label={`${project.title} — ${project.kind}`}
         className="aspect-[4/5] h-full on-dark"
-        controls={!project.slug}
+        controls
         videoClassName="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
         controlsClassName="absolute right-4 top-4 z-20"
       >
@@ -71,7 +71,7 @@ export default function Work() {
   return (
     <section
       id="work"
-     className="glass-section scroll-mt-24 border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]"
+     className="glass-section scroll-mt-24 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]"
     >
      <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
      <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row lg:items-end lg:justify-between">

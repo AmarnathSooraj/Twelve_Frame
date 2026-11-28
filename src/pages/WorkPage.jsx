@@ -19,7 +19,7 @@ function ProjectTile({ project }) {
         poster={project.media}
         label={`${project.title} — ${project.kind}`}
         className="aspect-[4/5]"
-        controls={!project.slug}
+        controls
         videoClassName="absolute inset-0 h-full w-full object-cover opacity-75 transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05] group-hover:opacity-90"
         controlsClassName="absolute right-4 top-4 z-20"
       >
@@ -96,7 +96,7 @@ export default function WorkPage() {
         image="/media/mars-opposition.jpg"
       />
 
-      <section id="work-grid" className="glass-section scroll-mt-28 border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+      <section id="work-grid" className="glass-section scroll-mt-28 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
         <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           <div className="flex flex-wrap gap-2 border-b border-ink/10 pb-4">
             {filters.map((filter) => (
@@ -116,7 +116,7 @@ export default function WorkPage() {
           </div>
 
           {visible.length ? (
-            <Reveal key={active} className="mt-3 sm:mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
+            <Reveal className="mt-3 sm:mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
               {visible.map((project, index) => (
                 <div key={project.title}>
                   {project.slug ? (

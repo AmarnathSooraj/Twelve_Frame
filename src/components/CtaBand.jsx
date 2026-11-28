@@ -17,16 +17,16 @@ export default function CtaBand({
   return (
     <section
       id="contact"
-     className="glass-section scroll-mt-24 border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]"
+     className="glass-section scroll-mt-24 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]"
     >
      <div className="mx-auto w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
        <ContentTag className="glass-soft grid gap-5 sm:gap-8 rounded-2xl p-5 sm:p-7 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <div>
-              <h2 className={`max-w-3xl text-balance font-display ${fontSize['3xl']} font-medium leading-[1.04] tracking-[-0.045em] text-ink`}>
+              <h2 className={`max-w-3xl text-balance font-display ${fontSize['3xl']} font-medium leading-[1.12] tracking-[-0.03em] text-ink sm:leading-[1.04] sm:tracking-[-0.045em]`}>
                 {title}
               </h2>
-             <p className={`mt-2.5 sm:mt-4 max-w-xl text-pretty ${fontSize.base} leading-relaxed text-ink/60 ${fontSize['sm:lg']}`}>
+             <p className={`mt-4 max-w-xl text-pretty ${fontSize.base} leading-relaxed text-ink/60 sm:mt-5 ${fontSize['sm:lg']}`}>
                 {body}
               </p>
             </div>

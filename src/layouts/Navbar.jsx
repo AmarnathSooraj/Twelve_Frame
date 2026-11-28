@@ -75,7 +75,7 @@ export default function Navbar() {
      <header className="sticky top-0 z-50">
         <div
           aria-hidden="true"
-         className={`pointer-events-none absolute inset-0 border-b transition-[translate,opacity,border-color,background-color] duration-500 ease-out ${solid ? 'translate-y-0 border-ink/[0.08] bg-primary/25 opacity-100 backdrop-blur-xl backdrop-saturate-150' : '-translate-y-full border-transparent bg-transparent opacity-0'
+         className={`pointer-events-none absolute inset-0 border-b transition-[translate,opacity,border-color,background-color] duration-500 ease-out ${solid ? 'translate-y-0 border-ink/[0.08] bg-primary/60 opacity-100 backdrop-blur-md backdrop-saturate-120' : '-translate-y-full border-transparent bg-transparent opacity-0'
             }`}
         />
 
@@ -141,12 +141,12 @@ export default function Navbar() {
         inert={!open}
         aria-hidden={!open}
         aria-label="Mobile menu"
-        className={`fixed inset-0 z-40 overflow-y-auto bg-primary/50 backdrop-blur-2xl outline-none transition-opacity duration-300 lg:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'
+        className={`fixed inset-0 z-40 overflow-y-auto bg-primary/80 backdrop-blur-md outline-none transition-opacity duration-300 lg:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'
           }`}
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-         <span className="absolute -right-16 top-[16%] h-64 w-64 rounded-full bg-teal/10 blur-[100px]" />
-          <span className="absolute -left-16 bottom-[12%] h-64 w-64 rounded-full bg-orange/5 blur-[110px]" />
+         <span className="absolute -right-16 top-[16%] hidden h-48 w-48 rounded-full bg-teal/10 blur-[60px] sm:block" />
+          <span className="absolute -left-16 bottom-[12%] hidden h-48 w-48 rounded-full bg-orange/5 blur-[60px] sm:block" />
           <span className={`text-stroke absolute -bottom-10 -right-6 select-none font-display ${fontSize['4xl']} font-medium leading-none opacity-30`}>
             12
           </span>

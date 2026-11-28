@@ -5,7 +5,7 @@ import PageHeader from '../components/PageHeader'
 import Button from '../components/Button'
 import Reveal from '../components/Reveal'
 import { Link } from '../lib/router'
-import { site } from '../content/site'
+import { isPlaceholder, site } from '../content/site'
 import { fontSize } from '../lib/typography'
 
 const needs = [
@@ -65,7 +65,7 @@ title="Tell us about your project"
         image="/media/zeropath.jpg"
       />
 
-     <section className="glass-section border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+     <section className="glass-section px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
        <div className="grid gap-5 sm:gap-8 lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:grid-cols-12 lg:gap-10 lg:px-10">
           <Reveal className="lg:col-span-7">
             {sent ? (
@@ -179,7 +179,8 @@ title="Tell us about your project"
                   </Button>
                 </div>
 
-               <div className="border-b border-ink/[0.08] py-4 last:border-b-0">
+               {!isPlaceholder(site.whatsapp) ? (
+                 <div className="border-b border-ink/[0.08] py-4 last:border-b-0">
                   <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>
                     WhatsApp
                   </p>
@@ -194,6 +195,7 @@ title="Tell us about your project"
                    <p className={`mt-2 ${fontSize.base} text-ink/70`}>{site.whatsapp}</p>
                   )}
                 </div>
+               ) : null}
 
                <div className="border-b border-ink/[0.08] py-4 last:border-b-0">
                   <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>

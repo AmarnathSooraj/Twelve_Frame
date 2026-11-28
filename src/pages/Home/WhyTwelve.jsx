@@ -5,7 +5,7 @@ import { fontSize } from '../../lib/typography'
 
 export default function WhyTwelve() {
   return (
-   <section className="glass-section border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
+   <section className="glass-section px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
      <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
         <Reveal>
          <h2 className={`mt-2.5 sm:mt-4 font-display ${fontSize['3xl']} font-medium leading-[1.02] tracking-[-0.05em] text-ink`}>
@@ -19,6 +19,8 @@ export default function WhyTwelve() {
             <img
               src="/media/twelveframe2.png"
               alt="Twelve frames of a galloping horse, after Eadweard Muybridge's 1878 sequence"
+              width={1024}
+              height={883}
               loading="lazy"
               decoding="async"
               className="h-auto w-full rounded-lg border border-ink/10 bg-ink/[0.03]"

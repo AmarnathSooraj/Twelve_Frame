@@ -5,32 +5,41 @@ import Button from '../components/Button'
 import CtaBand from '../components/CtaBand'
 import Reveal from '../components/Reveal'
 import { Link } from '../lib/router'
-import { site } from '../content/site'
+import { isPlaceholder, site } from '../content/site'
 import { fontSize } from '../lib/typography'
+
+const hasPrice = (value) => (isPlaceholder(value) ? 'On request' : value)
+const turnaround = isPlaceholder(site.facts.turnaround)
+  ? 'Agreed on the first call'
+  : `${site.facts.turnaround} working days`
 
 const rows = [
   {
     project: 'AI video ad',
     gets: 'One 15–30 s ad, 3 hooks, 2 endings, 3 formats',
-    price: site.facts.adPrice,
-    ready: `${site.facts.turnaround} working days`,
+    price: hasPrice(site.facts.adPrice),
+    ready: turnaround,
   },
   {
     project: 'Product videos',
     gets: '3 videos of 6–15 s, plus a studio version',
-    price: site.facts.productPrice,
-    ready: `${site.facts.turnaround} working days`,
+    price: hasPrice(site.facts.productPrice),
+    ready: turnaround,
   },
   {
     project: 'Explainer video',
     gets: '60–90 s with script, voiceover and a 15 s cut-down',
-    price: site.facts.explainerPrice,
-    ready: `${site.facts.turnaround} working days`,
+    price: hasPrice(site.facts.explainerPrice),
+    ready: turnaround,
   },
   {
     project: 'Social reels',
-    gets: `${site.facts.reelsCount} reels a month, planned and delivered in a batch`,
-    price: `${site.facts.reelsPrice} a month`,
+    gets: `${
+      isPlaceholder(site.facts.reelsCount) ? 'A batch' : site.facts.reelsCount
+    } reels a month, planned and delivered in a batch`,
+    price: isPlaceholder(site.facts.reelsPrice)
+      ? 'On request'
+      : `${site.facts.reelsPrice} a month`,
     ready: 'Delivered monthly',
   },
   {
@@ -63,7 +72,7 @@ title="AI video pricing"
         </Button>
       </PageHeader>
 
-     <section className="glass-section border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+     <section className="glass-section px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
        <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           <Reveal>
             <div className="glass-soft hidden rounded-2xl px-5 py-2 lg:block">
@@ -139,7 +148,9 @@ title="AI video pricing"
                   ],
                   [
                     'Rush delivery',
-                    `Available for ${site.facts.rushFee}% extra, when our schedule allows.`,
+                    isPlaceholder(site.facts.rushFee)
+                      ? 'Available on request, when our schedule allows.'
+                      : `Available for ${site.facts.rushFee}% extra, when our schedule allows.`,
                   ],
                   [
                     'Cancellation',

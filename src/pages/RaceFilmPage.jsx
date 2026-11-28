@@ -17,7 +17,7 @@ const facts = [
 function Block({ title, children }) {
   return (
     <div>
-     <section className="glass-section border-t border-ink/10 pt-8 sm:pt-10 lg:pt-12">
+     <section className="glass-section pt-8 sm:pt-10 lg:pt-12">
         <h2 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.04em] text-ink`}>
           {title}
         </h2>
@@ -33,8 +33,8 @@ export default function RaceFilmPage() {
   return (
     <>
       <Seo
-        title="[CLIENT]: an AI race film | Twelve Frame Studio"
-        description="An AI motorsport video for [CLIENT]: a 30-second race film about speed, made without real team liveries, driver likenesses or race marks."
+        title="Race day: an AI race film | Twelve Frame Studio"
+        description="A 30-second AI motorsport film about speed, made without real team liveries, driver likenesses or race marks."
         path="/work/race-film/"
         image="/media/zeropath.jpg"
         type="article"
@@ -51,7 +51,7 @@ export default function RaceFilmPage() {
       />
 
       <PageHeader
-title="[CLIENT]: a 30-second race-day film"
+title="Race day: a 30-second film"
         intro="A race film built to make speed feel physical in 30 seconds, without using real team liveries, driver likenesses or race marks."
         image="/media/zeropath.jpg"
       />

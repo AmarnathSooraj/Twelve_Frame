@@ -123,7 +123,7 @@ export default function AboutPage() {
         </Button>
       </PageHeader>
 
-     <div className="glass-section border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+     <div className="glass-section px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
        <div className="space-y-12 sm:space-y-14 lg:space-y-16 lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           <Reveal>
            <article className="glass-soft glass-hover flex items-start gap-4 rounded-2xl p-5 sm:gap-8 sm:p-6">
@@ -131,6 +131,8 @@ export default function AboutPage() {
                 <img
                   src="/media/twelveframe2.png"
                   alt="Twelve frames of a galloping horse, after Eadweard Muybridge's 1878 sequence"
+                  width={1024}
+                  height={883}
                   loading="lazy"
                   decoding="async"
                   className="h-auto w-full glass-soft rounded-lg"
@@ -206,13 +208,10 @@ export default function AboutPage() {
                 linkedinLabel={`${site.partner} on LinkedIn`}
               >
                 <p>
-                  {site.partner} leads marketing. She has [X] years in digital marketing, working on
-                  [paid social, SEO, performance campaigns, content] for [types of brands, or named
-                  companies if she can share them]. She plans each video around where it will run
-                  and what it has to do: the hook for people who&rsquo;ve never heard of you, the
-                  right length for each platform, and an ending that matches the campaign.
+                  {site.partner} leads marketing. She plans each video around where it will run and
+                  what it has to do: the hook for people who&rsquo;ve never heard of you, the right
+                  length for each platform, and an ending that matches the campaign.
                 </p>
-                <p>[Add a result she&rsquo;s proud of, with a number.]</p>
               </Person>
             </Reveal>
           </section>

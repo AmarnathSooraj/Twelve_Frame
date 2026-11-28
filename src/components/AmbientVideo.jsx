@@ -62,11 +62,9 @@ export default function AmbientVideo({
     const video = videoRef.current
     if (!video || reduced) return undefined
 
-    // On phones, autoplaying every card in view means several videos decode at
-    // once, which makes scrolling stutter. Only the full-bleed background video
-    // autoplays there; card videos wait for a tap on the play control.
-    const isPhone = window.matchMedia('(max-width: 767px)').matches
-    const canAutoplay = !isPhone || variant === 'background'
+    // Card videos stay paused until the user taps play. Autoplaying several
+    // 1080p/720p streams while scrolling is the main source of jank.
+    const canAutoplay = variant === 'background'
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -107,13 +105,11 @@ export default function AmbientVideo({
         muted
         loop
         playsInline
-        preload={priority ? 'auto' : 'metadata'}
+        preload={priority ? 'metadata' : 'none'}
         aria-hidden="true"
         tabIndex={-1}
         className={videoClassName}
-      >
-        <track kind="captions" />
-      </video>
+      />
 
       {children}
 

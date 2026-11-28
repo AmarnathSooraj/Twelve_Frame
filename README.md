@@ -16,8 +16,8 @@ npm run lint
 ## Surfaces
 
 The frosted-glass utilities live in `src/main.css`: `glass-section` for full-width
-page bands, `glass` and `glass-soft` for cards and controls. The page-header and
-video hero keep their own treatments.
+page bands, `glass` and `glass-soft` for cards and controls. Page headers and the
+home hero keep their own image/video treatments.
 
 ## UI testing
 
