@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
+import { fontSize } from '../lib/typography'
 
 export default function AmbientVideo({
   src,
@@ -122,7 +123,7 @@ export default function AmbientVideo({
             type="button"
             onClick={toggle}
             aria-label={`${action} ${label}`}
-            className={`group flex items-center gap-3 rounded-full border border-ink/20 bg-ground/45 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-ink/75 backdrop-blur-md transition-colors hover:border-ink/40 hover:text-ink ${controlsClassName}`}
+           className={`group flex min-h-11 items-center gap-3 rounded-full border border-ink/20 bg-ground/45 px-4 py-2.5 font-mono ${fontSize.xs} uppercase tracking-[0.18em] text-ink/75 backdrop-blur-md transition-colors hover:border-ink/40 hover:text-ink ${controlsClassName}`}
           >
             <span className="grid h-5 w-5 place-items-center rounded-full bg-ink/10">
               {playing ? (
@@ -144,7 +145,7 @@ export default function AmbientVideo({
           type="button"
           onClick={toggle}
           aria-label={`${action} ${label}`}
-          className={`grid h-9 w-9 place-items-center rounded-full border border-ink/25 bg-ground/40 text-ink/80 opacity-80 backdrop-blur-md transition-all hover:border-ink/50 hover:bg-ground/60 hover:text-ink focus-visible:opacity-100 ${controlsClassName || 'absolute right-3 top-3'}`}
+         className={`grid h-11 w-11 place-items-center rounded-full border border-ink/25 bg-ground/40 text-ink/80 opacity-80 backdrop-blur-md transition-all hover:border-ink/50 hover:bg-ground/60 hover:text-ink focus-visible:opacity-100 ${controlsClassName || 'absolute right-3 top-3'}`}
         >
           {playing ? (
             <Pause className="h-3 w-3 fill-current" />

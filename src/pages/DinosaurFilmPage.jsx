@@ -1,11 +1,11 @@
 import { ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
-import Reveal from '../components/Reveal'
 import CtaBand from '../components/CtaBand'
 import CaseStudyVideo from '../components/CaseStudyVideo'
 import { Link } from '../lib/router'
 import { site } from '../content/site'
+import { fontSize } from '../lib/typography'
 
 const facts = [
   { label: 'Client', value: '[SOLAR CLIENT]' },
@@ -16,16 +16,16 @@ const facts = [
 
 function Block({ title, children }) {
   return (
-    <Reveal>
-      <section className="border-t border-ink/10 pt-8">
-        <h2 className="font-display text-[clamp(1.35rem,2.15vw,1.8rem)] font-medium leading-tight tracking-[-0.04em] text-ink">
+    <div>
+     <section className="border-t border-ink/10 pt-8 sm:pt-10 lg:pt-12">
+        <h2 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.04em] text-ink`}>
           {title}
         </h2>
-        <div className="mx-auto mt-4 max-w-6xl space-y-4 text-pretty text-sm leading-relaxed text-ink/65 sm:text-lg">
+       <div className={`mx-auto mt-4 max-w-6xl space-y-3 text-pretty ${fontSize.sm} leading-relaxed text-ink/65 ${fontSize['sm:lg']}`}>
           {children}
         </div>
       </section>
-    </Reveal>
+    </div>
   )
 }
 
@@ -56,28 +56,28 @@ title="A dinosaur film for a small-town solar business in Tamil Nadu"
         image="/media/mars-opposition.jpg"
       />
 
-      <section className="px-6 pb-10 sm:px-8 lg:px-0">
-        <div className="mx-auto grid w-full gap-6 border-y border-ink/10 py-6 sm:grid-cols-4 lg:max-w-[90%] lg:px-10">
+     <section className="px-6 pb-12 sm:px-8 sm:pb-14 lg:px-0 lg:pb-16">
+       <div className="mx-auto grid w-full gap-6 border-y border-ink/10 py-5 sm:grid-cols-4 sm:py-6 lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           {facts.map((fact) => (
             <div key={fact.label}>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink/35">
+              <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>
                 {fact.label}
               </p>
-              <p className="mt-2 text-base text-ink/80">{fact.value}</p>
+             <p className={`mt-2 ${fontSize.base} text-ink/80`}>{fact.value}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <div className="px-6 pb-16 sm:px-8 lg:px-0 lg:pb-24">
-        <div className="mx-auto w-full space-y-10 lg:max-w-[90%] lg:px-10">
-          <Reveal>
+     <div className="px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+       <div className="mx-auto w-full space-y-12 sm:space-y-14 lg:space-y-16 lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
+          <div>
             <CaseStudyVideo
               src="/media/Mars%20Opposition_V5.mp4"
               poster="/media/mars-opposition.jpg"
               label="The film · Brand film · 45 s"
             />
-          </Reveal>
+          </div>
 
           <Block title="The brief">
             <p>
@@ -149,24 +149,24 @@ title="A dinosaur film for a small-town solar business in Tamil Nadu"
             </p>
           </Block>
 
-          <Reveal>
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-8">
+          <div>
+           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-8 sm:pt-10 lg:pt-12">
               <Link
                 href="/work/"
-                className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-ink/60 transition-colors hover:text-teal"
+               className={`group inline-flex items-center gap-2 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/60 transition-colors hover:text-teal`}
               >
                 <span className="link-draw">All works</span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
               <Link
                 href="/work/race-film/"
-                className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-ink/60 transition-colors hover:text-teal"
+               className={`group inline-flex items-center gap-2 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/60 transition-colors hover:text-teal`}
               >
                 <span className="link-draw">Next: race day</span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
 

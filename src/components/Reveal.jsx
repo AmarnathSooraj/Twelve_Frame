@@ -1,22 +1,16 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap'
 
-const presets = {
-  up: { y: 32 },
-  fade: {},
-  left: { x: -40 },
-  right: { x: 40 },
-  scale: { scale: 0.94 },
-  clip: { y: 16, clipPath: 'inset(0 0 100% 0)' },
-}
-
+/**
+ * Scroll-reveal wrapper. Animates content upward and fades it in when it enters
+ * the viewport. When `stagger` is set, direct children are animated as a group.
+ */
 export default function Reveal({
   children,
   className = '',
-  delay = 0,
   as: Tag = 'div',
-  variant = 'up',
-  threshold = 0.15,
+  delay = 0,
+  stagger = 0,
   once = true,
 }) {
   const ref = useRef(null)
@@ -24,30 +18,38 @@ export default function Reveal({
   useGSAP(
     () => {
       const node = ref.current
-      if (!node) return
+      if (!node || prefersReducedMotion()) return
 
-      if (prefersReducedMotion()) {
-        gsap.set(node, { clearProps: 'all' })
-        return
+      const targets = stagger > 0 ? Array.from(node.children) : node
+      if (stagger > 0 && targets.length === 0) return
+
+      try {
+        const tween = gsap.from(targets, {
+          opacity: 0,
+          y: 24,
+          duration: 0.7,
+          delay,
+          stagger: stagger > 0 ? stagger : 0,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: node,
+            start: 'top 90%',
+            once,
+            invalidateOnRefresh: true,
+          },
+        })
+
+        return () => {
+          tween.scrollTrigger?.kill()
+          tween.kill()
+        }
+      } catch {
+        // Leave content visible if animation initialization fails.
+        gsap.set(targets, { clearProps: 'opacity,transform' })
       }
-
-      const preset = presets[variant] || presets.up
-      const start = `${Math.round(100 - Math.max(0, Math.min(1, threshold)) * 100)}%`
-
-      gsap.from(node, {
-        ...preset,
-        opacity: 0,
-        duration: 0.9,
-        delay: delay / 1000,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: node,
-          start: `top ${start}`,
-          toggleActions: once ? 'play none none none' : 'play reverse play reverse',
-        },
-      })
     },
-    { scope: ref, dependencies: [variant, delay, threshold, once] },
+    { scope: ref, dependencies: [delay, stagger, once] },
   )
 
   return (

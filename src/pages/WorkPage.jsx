@@ -3,11 +3,12 @@ import { ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
 import AmbientVideo from '../components/AmbientVideo'
-import Reveal from '../components/Reveal'
 import CtaBand from '../components/CtaBand'
+import Reveal from '../components/Reveal'
 import { Link } from '../lib/router'
 import { filters, projects } from '../content/work'
 import { site } from '../content/site'
+import { fontSize } from '../lib/typography'
 
 function ProjectTile({ project }) {
   const badge = project.badge ?? (project.slug ? 'Case study' : 'Concept')
@@ -27,11 +28,11 @@ function ProjectTile({ project }) {
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ground via-ground/30 to-transparent"
         />
 
-        <div className="relative flex h-full flex-col justify-between p-5 sm:p-6">
-          <div className="flex items-start justify-between gap-3">
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-ink/50"></span>
+       <div className="relative flex h-full flex-col justify-between p-4 sm:p-5">
+         <div className="flex items-start justify-between gap-3">
+            <span className={`font-mono ${fontSize.xs} uppercase tracking-[0.22em] text-ink/50`}></span>
             <span
-              className={`rounded-full border bg-ground/45 px-3 py-1 font-mono text-xs uppercase tracking-[0.16em] ${
+             className={`rounded-full border bg-ground/45 px-3 py-1 font-mono ${fontSize.xs} uppercase tracking-[0.16em] ${
                 project.slug
                   ? 'border-teal/30 text-teal'
                   : 'border-ink/15 text-ink/60'
@@ -42,15 +43,15 @@ function ProjectTile({ project }) {
           </div>
 
           <div>
-            <p className="font-mono text-xs uppercase leading-relaxed tracking-[0.16em] text-ink/55">
+            <p className={`font-mono ${fontSize.xs} uppercase leading-relaxed tracking-[0.16em] text-ink/55`}>
               {project.label}
             </p>
-            <h2 className="mt-3 font-display text-2xl font-medium leading-tight tracking-[-0.04em] text-ink transition-colors duration-300 group-hover:text-teal">
+           <h2 className={`mt-3 font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.04em] text-ink transition-colors duration-300 group-hover:text-teal`}>
               {project.title}
             </h2>
-            <div className="mt-3 flex items-end justify-between gap-4">
-              <p className="max-w-[18rem] text-sm leading-relaxed text-ink/55">{project.blurb}</p>
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/20 bg-ground/45 text-ink/80 transition-all duration-300 group-hover:border-teal group-hover:bg-teal group-hover:text-ground">
+           <div className="mt-3 flex items-end justify-between gap-4">
+              <p className={`max-w-[18rem] ${fontSize.sm} leading-relaxed text-ink/55`}>{project.blurb}</p>
+             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/20 bg-ground/45 text-ink/80 transition-all duration-300 group-hover:border-teal group-hover:bg-teal group-hover:text-ground">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
             </div>
@@ -96,16 +97,16 @@ export default function WorkPage() {
         image="/media/mars-opposition.jpg"
       />
 
-      <section id="work-grid" className="scroll-mt-28 border-t border-ink/10 px-6 pb-16 pt-8 sm:px-8 lg:px-0 lg:pb-24">
-        <div className="lg:mx-auto lg:w-full lg:max-w-[90%] lg:px-10">
-          <div className="flex flex-wrap gap-2 border-b border-ink/10 pb-6">
+     <section id="work-grid" className="scroll-mt-28 border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+       <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
+         <div className="flex flex-wrap gap-2 border-b border-ink/10 pb-4">
           {filters.map((filter) => (
             <button
               key={filter}
               type="button"
               onClick={() => setActive(filter)}
               aria-pressed={active === filter}
-              className={`rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
+             className={`inline-flex min-h-11 items-center rounded-full border px-4 py-2 font-mono ${fontSize.xs} uppercase tracking-[0.16em] transition-colors ${
                 active === filter
                   ? 'border-teal bg-teal text-ground'
                   : 'border-ink/15 text-ink/55 hover:border-ink/35 hover:text-ink'
@@ -117,9 +118,9 @@ export default function WorkPage() {
         </div>
 
         {visible.length ? (
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+         <Reveal key={active} className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
             {visible.map((project, index) => (
-              <Reveal key={project.title} delay={index * 50}>
+              <div key={project.title}>
                 {project.slug ? (
                   <Link href={project.slug} className="block h-full" aria-label={`Read about ${project.title}`}>
                     <ProjectTile project={project} index={index} />
@@ -127,15 +128,15 @@ export default function WorkPage() {
                 ) : (
                   <ProjectTile project={project} index={index} />
                 )}
-              </Reveal>
+              </div>
             ))}
-          </div>
+          </Reveal>
         ) : (
-          <p className="mt-12 text-base text-ink/50">No work in this category yet.</p>
+         <p className={`mt-8 ${fontSize.base} text-ink/50`}>No work in this category yet.</p>
         )}
 
-        <Reveal delay={120}>
-          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-ink/40">
+        <Reveal>
+         <p className={`mt-6 max-w-2xl ${fontSize.sm} leading-relaxed text-ink/40`}>
             Media on this page is looped as a preview. Full films, with sound, are available on
             request or on the case study pages.
           </p>

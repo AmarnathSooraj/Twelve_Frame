@@ -1,7 +1,7 @@
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
-import Reveal from '../components/Reveal'
 import { site } from '../content/site'
+import { fontSize } from '../lib/typography'
 
 const terms = [
   {
@@ -62,36 +62,36 @@ title="Terms of business"
         image="/media/mars-opposition.jpg"
       />
 
-      <section className="border-t border-ink/10 px-6 pb-20 pt-10 sm:px-8 lg:px-0">
-        <div className="lg:mx-auto lg:w-full lg:max-w-[90%] lg:px-10">
-          <Reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink/35">
+     <section className="border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
+       <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
+          <div>
+            <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.18em] text-ink/35`}>
               Last updated: November 2026
             </p>
-          </Reveal>
+          </div>
 
-          <div className="mt-8 border-t border-ink/15">
-            {terms.map((term, index) => (
-              <Reveal key={term.title} delay={index * 40}>
-                <div className="grid gap-2 border-b border-ink/10 py-6 sm:grid-cols-12 sm:gap-8">
-                  <h2 className="font-display text-xl font-medium tracking-[-0.035em] text-ink sm:col-span-4">
+         <div className="mt-5 border-t border-ink/15">
+            {terms.map((term) => (
+              <div key={term.title}>
+               <div className="grid gap-2 border-b border-ink/10 py-4 sm:grid-cols-12 sm:gap-6">
+                  <h2 className={`font-display ${fontSize.xl} font-medium tracking-[-0.035em] text-ink sm:col-span-4`}>
                     {term.title}
                   </h2>
-                  <p className="text-sm leading-relaxed text-ink/60 sm:col-span-8">{term.body}</p>
+                  <p className={`${fontSize.sm} leading-relaxed text-ink/60 sm:col-span-8`}>{term.body}</p>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
 
-          <Reveal delay={120}>
-            <p className="mt-8 text-sm leading-relaxed text-ink/45">
+          <div>
+           <p className={`mt-5 ${fontSize.sm} leading-relaxed text-ink/45`}>
               Questions about a project? Email{' '}
-              <a href={`mailto:${site.email}`} className="text-ink/75 underline decoration-ink/20 underline-offset-4 hover:text-teal">
+             <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center text-ink/75 underline decoration-ink/20 underline-offset-4 hover:text-teal">
                 {site.displayEmail}
               </a>
               . {site.name} is a brand of {site.legalName}.
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

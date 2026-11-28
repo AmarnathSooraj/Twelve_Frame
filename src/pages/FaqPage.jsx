@@ -1,7 +1,6 @@
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
 import Accordion from '../components/Accordion'
-import Reveal from '../components/Reveal'
 import CtaBand from '../components/CtaBand'
 import Button from '../components/Button'
 import { faqs } from '../content/faqs'
@@ -30,9 +29,10 @@ export default function FaqPage() {
       />
 
       <PageHeader
-title="Questions about AI video"
+        title="Questions about AI video"
         intro="Cost, timelines, ownership and quality. If your question is not here, message us on WhatsApp and we will answer it."
         image="/media/mars-opposition.jpg"
+        reveal={false}
       >
         <Button href={whatsappHref}>WhatsApp the studio</Button>
         <Button href="/pricing/" variant="outline">
@@ -40,26 +40,23 @@ title="Questions about AI video"
         </Button>
       </PageHeader>
 
-      <section className="border-t border-ink/10 px-6 pb-16 pt-10 sm:px-8 lg:px-0 lg:pb-24">
-        <div className="lg:mx-auto lg:w-full lg:max-w-[90%] lg:px-10">
-          <Reveal>
-            <Accordion items={faqs} defaultOpen={0} headingLevel="h2" />
-          </Reveal>
+     <section className="border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+       <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
+          <Accordion items={faqs} defaultOpen={0} headingLevel="h2" />
 
-          <Reveal delay={100}>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Button href="/contact/">Still have a question?</Button>
-              <Button href={whatsappHref} variant="outline">
-                Message us on WhatsApp
-              </Button>
-            </div>
-          </Reveal>
+         <div className="mt-6 flex flex-wrap items-center gap-4">
+            <Button href="/contact/">Still have a question?</Button>
+            <Button href={whatsappHref} variant="outline">
+              Message us on WhatsApp
+            </Button>
+          </div>
         </div>
       </section>
 
       <CtaBand
-title="Tell us what you're making."
+        title="Tell us what you're making."
         body="A few lines about the product and the platform is enough. We will reply with an idea, a rough price and a timeline."
+        reveal={false}
       />
     </>
   )

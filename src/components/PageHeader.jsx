@@ -1,4 +1,5 @@
 import Reveal from './Reveal'
+import { fontSize } from '../lib/typography'
 
 export default function PageHeader({
   title,
@@ -7,11 +8,18 @@ export default function PageHeader({
   className = '',
   tone = 'dark',
   image,
+  reveal = true,
+  titleClassName = '',
+  introClassName = '',
 }) {
   const light = tone === 'light'
+  const ContentTag = reveal ? Reveal : 'div'
+  const headingSize =
+    titleClassName || `${fontSize['3xl']} ${fontSize['sm:4xl']} ${fontSize['lg:5xl']}`
+  const introSize = introClassName || `${fontSize.sm} ${fontSize['sm:lg']}`
 
   return (
-    <header className={`relative overflow-hidden ${image ? '-mt-20 lg:-mt-24' : ''}`}>
+   <header className={`relative overflow-hidden ${image ? '-mt-16 lg:-mt-[72px]' : ''}`}>
       {image ? (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <img
@@ -27,33 +35,33 @@ export default function PageHeader({
       ) : null}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-teal/5 blur-[120px]"
+       className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-teal/5 blur-[120px]"
       />
       <div
-        className={`relative mx-auto w-full px-6 pb-14 sm:px-8 sm:pb-16 lg:max-w-[90%] lg:px-10 lg:pb-20 ${
-          image ? 'pt-52 sm:pt-56 lg:pt-64' : 'pt-32 sm:pt-36 lg:pt-40'
+       className={`relative mx-auto w-full px-6 pb-12 sm:px-8 sm:pb-12 lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10 lg:pb-14 ${
+          image ? 'pt-32 sm:pt-40 lg:pt-44' : 'pt-24 sm:pt-28 lg:pt-32'
         } ${className}`}
       >
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-8">
-            <Reveal>
-              <h1 className="max-w-4xl text-balance font-display text-[clamp(2rem,4.8vw,4rem)] font-medium leading-[0.98] tracking-[-0.055em] text-ink">
+       <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+          <ContentTag className="min-w-0 lg:col-span-8">
+            <div>
+              <h1 className={`max-w-4xl text-balance font-display ${headingSize} font-medium leading-[0.98] tracking-[-0.055em] text-ink`}>
                 {title}
               </h1>
-            </Reveal>
+            </div>
             {intro ? (
-              <Reveal delay={160}>
-                <p className={`mt-7 max-w-2xl text-pretty text-sm leading-relaxed sm:text-lg ${light ? 'text-ink/70' : 'text-ink/60'}`}>
+              <div>
+               <p className={`mt-4 max-w-2xl text-pretty ${introSize} leading-relaxed ${light ? 'text-ink/70' : 'text-ink/60'}`}>
                   {intro}
                 </p>
-              </Reveal>
+              </div>
             ) : null}
             {children ? (
-              <Reveal delay={240}>
-                <div className="mt-8 flex flex-wrap items-center gap-4">{children}</div>
-              </Reveal>
+              <div>
+               <div className="mt-5 flex flex-wrap items-center gap-4">{children}</div>
+              </div>
             ) : null}
-          </div>
+          </ContentTag>
         </div>
       </div>
     </header>

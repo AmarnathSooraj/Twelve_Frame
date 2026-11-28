@@ -2,13 +2,19 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 
-gsap.registerPlugin(ScrollTrigger, useGSAP)
+let registered = false
 
-export { gsap, ScrollTrigger, useGSAP }
+export function ensureGsapRegistered() {
+  if (registered || typeof window === 'undefined') return
+  gsap.registerPlugin(ScrollTrigger, useGSAP)
+  registered = true
+}
+
+ensureGsapRegistered()
 
 export function prefersReducedMotion() {
-  return (
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
+  if (typeof window === 'undefined') return false
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
+
+export { gsap, ScrollTrigger, useGSAP }

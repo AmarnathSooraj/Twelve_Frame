@@ -2,10 +2,11 @@ import { ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
 import Button from '../components/Button'
-import Reveal from '../components/Reveal'
 import CtaBand from '../components/CtaBand'
+import Reveal from '../components/Reveal'
 import { Link } from '../lib/router'
 import { site } from '../content/site'
+import { fontSize } from '../lib/typography'
 
 const rows = [
   {
@@ -62,11 +63,11 @@ title="AI video pricing"
         </Button>
       </PageHeader>
 
-      <section className="border-t border-ink/10 px-6 pb-16 pt-10 sm:px-8 lg:px-0 lg:pb-24">
-        <div className="lg:mx-auto lg:w-full lg:max-w-[90%] lg:px-10">
+     <section className="border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+       <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           <Reveal>
             <div className="hidden border-t border-ink/15 lg:block">
-              <div className="grid grid-cols-12 gap-6 border-b border-ink/10 py-4 font-mono text-xs uppercase tracking-[0.2em] text-ink/35">
+             <div className={`grid grid-cols-12 gap-6 border-b border-ink/10 py-3 font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>
                 <span className="col-span-3">Project</span>
                 <span className="col-span-5">What you get</span>
                 <span className="col-span-2">From</span>
@@ -75,60 +76,58 @@ title="AI video pricing"
               {rows.map((row) => (
                 <div
                   key={row.project}
-                  className="grid grid-cols-12 items-start gap-6 border-b border-ink/10 py-6"
+                 className="grid grid-cols-12 items-start gap-6 border-b border-ink/10 py-4"
                 >
-                  <p className="col-span-3 font-display text-xl font-medium tracking-[-0.035em] text-ink">
+                  <p className={`col-span-3 font-display ${fontSize.xl} font-medium tracking-[-0.035em] text-ink`}>
                     {row.project}
                   </p>
-                  <p className="col-span-5 text-sm leading-relaxed text-ink/55">{row.gets}</p>
-                  <p className="col-span-2 font-mono text-sm text-ink/80">
+                  <p className={`col-span-5 ${fontSize.sm} leading-relaxed text-ink/55`}>{row.gets}</p>
+                  <p className={`col-span-2 font-mono ${fontSize.sm} text-ink/80`}>
                     {row.price === 'On request' ? 'On request' : `₹${row.price}`}
                   </p>
-                  <p className="col-span-2 text-sm leading-relaxed text-ink/55">{row.ready}</p>
+                  <p className={`col-span-2 ${fontSize.sm} leading-relaxed text-ink/55`}>{row.ready}</p>
                 </div>
               ))}
             </div>
           </Reveal>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:hidden">
-            {rows.map((row, index) => (
-              <Reveal key={row.project} delay={index * 50}>
-                <div className="flex h-full flex-col rounded-2xl border border-ink/10 p-5">
-                  <h2 className="font-display text-xl font-medium tracking-[-0.035em] text-ink">
+         <Reveal className="grid gap-3 sm:grid-cols-2 lg:hidden" stagger={0.08}>
+            {rows.map((row) => (
+              <div key={row.project}>
+               <div className="flex h-full flex-col rounded-2xl border border-ink/10 p-4">
+                  <h2 className={`font-display ${fontSize.xl} font-medium tracking-[-0.035em] text-ink`}>
                     {row.project}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/55">{row.gets}</p>
-                  <div className="mt-auto pt-5">
-                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink/35">
+                 <p className={`mt-2 ${fontSize.sm} leading-relaxed text-ink/55`}>{row.gets}</p>
+                 <div className="mt-auto pt-4">
+                    <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.18em] text-ink/35`}>
                       From
                     </p>
-                    <p className="mt-1 text-lg text-ink/85">
+                   <p className={`mt-1 ${fontSize.lg} text-ink/85`}>
                       {row.price === 'On request' ? 'On request' : `₹${row.price}`}
                     </p>
-                    <p className="mt-2 text-xs text-ink/45">{row.ready}</p>
+                   <p className={`mt-2 ${fontSize.xs} text-ink/45`}>{row.ready}</p>
                   </div>
                 </div>
-              </Reveal>
+              </div>
             ))}
-          </div>
+          </Reveal>
 
-          <Reveal delay={100}>
-            <p className="mt-6 text-sm leading-relaxed text-ink/45">
+          <Reveal>
+           <p className={`mt-4 ${fontSize.sm} leading-relaxed text-ink/45`}>
               Working outside India? We quote in US dollars too.
             </p>
           </Reveal>
 
-          <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-4">
-              <Reveal>
-                <h2 className="font-display text-[clamp(1.6rem,2.7vw,2.25rem)] font-medium leading-tight tracking-[-0.045em] text-ink">
-                  How payment and changes work
-                </h2>
-              </Reveal>
-            </div>
+         <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-10">
+            <Reveal className="lg:col-span-4">
+              <h2 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.045em] text-ink`}>
+                How payment and changes work
+              </h2>
+            </Reveal>
 
             <div className="lg:col-span-8">
-              <div className="border-t border-ink/15">
+              <Reveal className="border-t border-ink/15">
                 {[
                   [
                     'Payment',
@@ -146,25 +145,25 @@ title="AI video pricing"
                     'Cancellation',
                     'If you cancel after the script is approved, the first 50% is not refunded, because the work has started.',
                   ],
-                ].map(([title, body], index) => (
-                  <Reveal key={title} delay={index * 60}>
-                    <div className="grid gap-2 border-b border-ink/10 py-5 sm:grid-cols-12 sm:gap-8">
-                      <h3 className="text-lg text-ink sm:col-span-4">{title}</h3>
-                      <p className="text-sm leading-relaxed text-ink/60 sm:col-span-8">{body}</p>
+                ].map(([title, body]) => (
+                  <div key={title}>
+                   <div className="grid gap-2 border-b border-ink/10 py-4 sm:grid-cols-12 sm:gap-6">
+                      <h3 className={`${fontSize.lg} text-ink sm:col-span-4`}>{title}</h3>
+                      <p className={`${fontSize.sm} leading-relaxed text-ink/60 sm:col-span-8`}>{body}</p>
                     </div>
-                  </Reveal>
+                  </div>
                 ))}
-              </div>
+              </Reveal>
 
-              <Reveal delay={120}>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Reveal>
+               <div className="mt-5 flex flex-wrap items-center gap-4">
                   <Button href="/contact/">Get a quote for your project</Button>
                   <Link
                     href="/faq/"
-                    className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-ink/55 transition-colors hover:text-teal"
+                   className={`group inline-flex items-center gap-2 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/55 transition-colors hover:text-teal`}
                   >
                     <span className="link-draw">Read the FAQ</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               </Reveal>

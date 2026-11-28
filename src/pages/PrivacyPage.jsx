@@ -1,7 +1,7 @@
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
-import Reveal from '../components/Reveal'
 import { site } from '../content/site'
+import { fontSize } from '../lib/typography'
 
 export default function PrivacyPage() {
   return (
@@ -19,33 +19,33 @@ title="Privacy policy"
         image="/media/mars-opposition.jpg"
       />
 
-      <section className="border-t border-ink/10 px-6 pb-20 pt-10 sm:px-8 lg:px-0">
-        <div className="space-y-8 text-sm leading-relaxed text-ink/65 lg:mx-auto lg:w-full lg:max-w-[90%] lg:px-10">
-          <Reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink/35">
+     <section className="border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
+       <div className={`space-y-5 ${fontSize.sm} leading-relaxed text-ink/65 lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10`}>
+          <div>
+            <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.18em] text-ink/35`}>
               Last updated: November 2026
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal delay={60}>
-            <div className="space-y-3">
-              <h2 className="font-display text-2xl font-medium tracking-[-0.04em] text-ink">
+          <div>
+           <div className="space-y-3">
+              <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 Who we are
               </h2>
               <p>
                 {site.name} is a brand of {site.legalName}, based in {site.city}, India. For
                 questions about this policy or your data, email{' '}
-                <a href={`mailto:${site.email}`} className="text-ink underline decoration-ink/20 underline-offset-4 hover:text-teal">
+               <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center text-ink underline decoration-ink/20 underline-offset-4 hover:text-teal">
                   {site.displayEmail}
                 </a>
                 .
               </p>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={80}>
-            <div className="space-y-3">
-              <h2 className="font-display text-2xl font-medium tracking-[-0.04em] text-ink">
+          <div>
+           <div className="space-y-3">
+              <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 What we collect
               </h2>
               <p>
@@ -55,11 +55,11 @@ title="Privacy policy"
                 through this website.
               </p>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={100}>
-            <div className="space-y-3">
-              <h2 className="font-display text-2xl font-medium tracking-[-0.04em] text-ink">
+          <div>
+           <div className="space-y-3">
+              <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 Why we use it
               </h2>
               <p>
@@ -68,11 +68,11 @@ title="Privacy policy"
                 project. We do not sell personal data.
               </p>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={120}>
-            <div className="space-y-3">
-              <h2 className="font-display text-2xl font-medium tracking-[-0.04em] text-ink">
+          <div>
+           <div className="space-y-3">
+              <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 Analytics
               </h2>
               <p>
@@ -81,11 +81,11 @@ title="Privacy policy"
                 cookies in your browser settings; the site will still work.
               </p>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={140}>
-            <div className="space-y-3">
-              <h2 className="font-display text-2xl font-medium tracking-[-0.04em] text-ink">
+          <div>
+           <div className="space-y-3">
+              <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 How long we keep it
               </h2>
               <p>
@@ -94,11 +94,11 @@ title="Privacy policy"
                 delete your enquiry, we will do so unless we are required to keep it by law.
               </p>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={160}>
-            <div className="space-y-3">
-              <h2 className="font-display text-2xl font-medium tracking-[-0.04em] text-ink">
+          <div>
+           <div className="space-y-3">
+              <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 Your rights
               </h2>
               <p>
@@ -109,11 +109,11 @@ title="Privacy policy"
                 India.
               </p>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={180}>
-            <div className="space-y-3">
-              <h2 className="font-display text-2xl font-medium tracking-[-0.04em] text-ink">
+          <div>
+           <div className="space-y-3">
+              <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 Sharing
               </h2>
               <p>
@@ -122,11 +122,11 @@ title="Privacy policy"
                 may also disclose data where the law requires it.
               </p>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={200}>
-            <div className="space-y-3">
-              <h2 className="font-display text-2xl font-medium tracking-[-0.04em] text-ink">
+          <div>
+           <div className="space-y-3">
+              <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 Changes
               </h2>
               <p>
@@ -134,7 +134,7 @@ title="Privacy policy"
                 check back before sending new personal data.
               </p>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

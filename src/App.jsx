@@ -19,6 +19,7 @@ import ContactPage from './pages/ContactPage'
 import PrivacyPage from './pages/PrivacyPage'
 import TermsPage from './pages/TermsPage'
 import NotFoundPage from './pages/NotFoundPage'
+import { fontSize } from './lib/typography'
 
 const routes = {
   '/': HomePage,
@@ -41,10 +42,10 @@ const routes = {
 
 function Shell() {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-ground text-ink">
+   <div className="relative min-h-screen bg-ground text-ink">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-teal focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.16em] focus:text-ground"
+       className={`sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-teal focus:px-4 focus:py-2 focus:font-mono ${fontSize['focus:xs']} focus:uppercase focus:tracking-[0.16em] focus:text-ground`}
       >
         Skip to content
       </a>

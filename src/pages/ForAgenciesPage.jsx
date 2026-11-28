@@ -2,10 +2,11 @@ import { ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHeader from '../components/PageHeader'
 import Button from '../components/Button'
-import Reveal from '../components/Reveal'
 import CtaBand from '../components/CtaBand'
+import Reveal from '../components/Reveal'
 import { Link } from '../lib/router'
 import { site } from '../content/site'
+import { fontSize } from '../lib/typography'
 
 const steps = [
   {
@@ -63,67 +64,65 @@ title="White-label AI video for marketing agencies"
         </Button>
       </PageHeader>
 
-      <section className="border-t border-ink/10 px-6 pb-16 pt-10 sm:px-8 lg:px-0 lg:pb-24">
-        <div className="lg:mx-auto lg:w-full lg:max-w-[90%] lg:px-10">
+     <section className="border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+       <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           <Reveal>
-            <h2 className="font-display text-[clamp(1.6rem,2.7vw,2.25rem)] font-medium leading-tight tracking-[-0.045em] text-ink">
+            <h2 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.045em] text-ink`}>
               How it works with agencies
             </h2>
           </Reveal>
 
-          <div className="mt-10 grid gap-3 sm:grid-cols-2">
-            {steps.map((step, index) => (
-              <Reveal key={step.title} delay={index * 70}>
-                <div className="flex h-full flex-col rounded-2xl border border-ink/10 p-6 sm:p-7">
-                  <span className="font-mono text-xs uppercase tracking-[0.22em] text-teal/70">
+         <Reveal className="mt-6 grid gap-3 sm:grid-cols-2" stagger={0.08}>
+            {steps.map((step) => (
+              <div key={step.title}>
+               <div className="flex h-full flex-col rounded-2xl border border-ink/10 p-5 sm:p-5">
+                  <span className={`font-mono ${fontSize.xs} uppercase tracking-[0.22em] text-teal/70`}>
                     
                   </span>
-                  <h3 className="mt-4 font-display text-2xl font-medium tracking-[-0.04em] text-ink">
+                 <h3 className={`mt-4 font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                     {step.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/60">{step.body}</p>
+                 <p className={`mt-3 ${fontSize.sm} leading-relaxed text-ink/60`}>{step.body}</p>
                 </div>
-              </Reveal>
+              </div>
             ))}
-          </div>
+          </Reveal>
 
-          <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-4">
-              <Reveal>
-                <h2 className="font-display text-[clamp(1.6rem,2.7vw,2.25rem)] font-medium leading-tight tracking-[-0.045em] text-ink">
-                  Good fits
-                </h2>
-                <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink/45">
-                  Agencies that already sell the work and need a production partner behind it.
-                </p>
-              </Reveal>
-            </div>
-            <div className="lg:col-span-8">
+         <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-10">
+            <Reveal className="lg:col-span-4">
+              <h2 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.045em] text-ink`}>
+                Good fits
+              </h2>
+             <p className={`mt-4 max-w-sm ${fontSize.sm} leading-relaxed text-ink/45`}>
+                Agencies that already sell the work and need a production partner behind it.
+              </p>
+            </Reveal>
+            <Reveal className="lg:col-span-8">
               <div className="border-t border-ink/15">
-                {fits.map((fit, index) => (
-                  <Reveal key={fit.title} delay={index * 60}>
-                    <div className="grid gap-3 border-b border-ink/10 py-5 sm:grid-cols-12 sm:gap-8">
-                      <h3 className="font-display text-xl font-medium tracking-[-0.035em] text-ink sm:col-span-5">
+                {fits.map((fit) => (
+                  <div key={fit.title}>
+                   <div className="grid gap-3 border-b border-ink/10 py-4 sm:grid-cols-12 sm:gap-6">
+                      <h3 className={`font-display ${fontSize.xl} font-medium tracking-[-0.035em] text-ink sm:col-span-5`}>
                         {fit.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-ink/60 sm:col-span-7">{fit.body}</p>
+                      <p className={`${fontSize.sm} leading-relaxed text-ink/60 sm:col-span-7`}>{fit.body}</p>
                     </div>
-                  </Reveal>
+                  </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
 
-          <Reveal delay={100}>
-            <div className="mt-16 grid gap-6 rounded-2xl border border-teal/20 bg-teal/[0.035] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+          <Reveal>
+           <div className="mt-10 grid gap-6 rounded-2xl border border-teal/20 bg-teal/[0.035] p-5 sm:p-6 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-teal/70">
+                <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-teal/70`}>
                   Proof, on request
                 </p>
-                <h2 className="mt-3 font-display text-2xl font-medium tracking-[-0.04em] text-ink sm:text-3xl">
+               <h2 className={`mt-3 font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink ${fontSize['sm:3xl']}`}>
                   White-label work stays white-label.
                 </h2>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/60">
+               <p className={`mt-3 max-w-2xl ${fontSize.sm} leading-relaxed text-ink/60`}>
                   We do not publish a client project as an agency example unless that agency has
                   agreed to be named. Ask on the call and we will walk you through relevant work
                   privately, including the dinosaur film made for a solar brand through their
@@ -133,10 +132,10 @@ title="White-label AI video for marketing agencies"
               <div className="lg:col-span-4 lg:text-right">
                 <Link
                   href="/about/"
-                  className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-ink/70 transition-colors hover:text-teal"
+                 className={`group inline-flex items-center gap-2 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/70 transition-colors hover:text-teal`}
                 >
                   <span className="link-draw">Who you're working with</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </div>

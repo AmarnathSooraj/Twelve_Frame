@@ -1,3 +1,6 @@
+
+import { fontSize } from '../lib/typography'
+
 export default function CaseStudyVideo({ src, poster, label }) {
   return (
     <figure className="overflow-hidden rounded-2xl border border-ink/10 bg-black/40">
@@ -10,7 +13,7 @@ export default function CaseStudyVideo({ src, poster, label }) {
       >
         <source src={src} />
       </video>
-      <figcaption className="border-t border-ink/10 px-4 py-3 font-mono text-xs uppercase tracking-[0.16em] text-ink/40">
+     <figcaption className={`border-t border-ink/10 px-4 py-3 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/40`}>
         {label}
       </figcaption>
     </figure>

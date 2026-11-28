@@ -1,28 +1,34 @@
+
+import Reveal from './Reveal'
+import { fontSize } from '../lib/typography'
+
 export default function SectionHeading({
   title,
   description,
   align = 'left',
   tone = 'dark',
   className = '',
+  reveal = true,
 }) {
   const alignment =
     align === 'center' ? 'mx-auto items-center text-center' : 'items-start text-left'
   const light = tone === 'light'
+  const Tag = reveal ? Reveal : 'div'
 
   return (
-    <div className={`flex max-w-3xl flex-col ${alignment} ${className}`}>
-      <h2 className="text-balance font-display text-[clamp(1.875rem,3.2vw,2.75rem)] font-medium leading-[1.04] tracking-[-0.045em] text-ink">
+    <Tag className={`flex max-w-3xl min-w-0 flex-col ${alignment} ${className}`}>
+      <h2 className={`text-balance font-display ${fontSize['3xl']} ${fontSize['sm:4xl']} font-medium leading-[1.04] tracking-[-0.045em] text-ink`}>
         {title}
       </h2>
 
       {description ? (
         <p
-          className={`mt-4 max-w-xl text-pretty text-sm leading-relaxed sm:text-lg ${light ? 'text-ink/70' : 'text-ink/55'
+         className={`mt-4 max-w-xl text-pretty ${fontSize.sm} leading-relaxed ${fontSize['sm:lg']} ${light ? 'text-ink/70' : 'text-ink/55'
             }`}
         >
           {description}
         </p>
       ) : null}
-    </div>
+    </Tag>
   )
 }

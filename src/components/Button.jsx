@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from '../lib/router'
+import { fontSize } from '../lib/typography'
 
 const styles = {
   primary: 'bg-teal text-ground hover:bg-ink',
@@ -18,12 +19,12 @@ export default function Button({
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center justify-center gap-2 px-4 py-2.5 font-mono text-[0.65rem] uppercase tracking-[0.16em] transition-colors duration-300 sm:gap-3 sm:px-6 sm:py-3.5 sm:text-xs ${styles[variant]} ${className}`}
+     className={`group inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2.5 font-mono ${fontSize.xs} uppercase tracking-[0.16em] transition-colors duration-300 sm:gap-3 sm:px-6 sm:py-3.5 ${styles[variant]} ${className}`}
       {...rest}
     >
       {children}
       {showIcon ? (
-        <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
+       <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
       ) : null}
     </Link>
   )

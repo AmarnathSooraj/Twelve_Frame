@@ -1,5 +1,6 @@
 import ServicePageShell, { ServiceSection, CheckList } from '../../components/ServicePageShell'
 import { site } from '../../content/site'
+import { fontSize } from '../../lib/typography'
 
 export default function SocialReelsPage() {
   return (
@@ -48,26 +49,26 @@ title: 'Plan next month before it starts.',
       </ServiceSection>
 
       <ServiceSection title="What it costs">
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div className="rounded-xl border border-ink/10 p-5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink/35">From</p>
-            <p className="mt-2 font-display text-3xl font-medium tracking-[-0.05em] text-ink">
+       <div className="grid gap-6 sm:grid-cols-2">
+         <div className="rounded-xl border border-ink/10 p-4">
+            <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>From</p>
+           <p className={`mt-2 font-display ${fontSize['3xl']} font-medium tracking-[-0.05em] text-ink`}>
               ₹{site.facts.reelsPrice}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-ink/50">
+           <p className={`mt-2 ${fontSize.sm} leading-relaxed text-ink/50`}>
               a month, on a three-month minimum
             </p>
           </div>
-          <div className="rounded-xl border border-ink/10 p-5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink/35">Why three months</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink/60">
+         <div className="rounded-xl border border-ink/10 p-4">
+            <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>Why three months</p>
+           <p className={`mt-2 ${fontSize.sm} leading-relaxed text-ink/60`}>
               Reels take a few weeks to show results, and a short trial won't tell you much.
             </p>
           </div>
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-ink/45">
+       <p className={`mt-4 ${fontSize.sm} leading-relaxed text-ink/45`}>
           Every package is listed on the{' '}
-          <a href="/pricing/" className="text-ink/70 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-teal">
+         <a href="/pricing/" className="inline-flex min-h-11 items-center text-ink/70 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-teal">
             pricing page
           </a>
           . {site.facts.gst}
@@ -81,11 +82,11 @@ title: 'Plan next month before it starts.',
             ['Make', 'We write, generate and edit the batch. You see a draft before anything is finalised.'],
             ['Deliver', 'Every reel arrives with captions, on-screen text and a cover image, ready to schedule.'],
           ].map(([title, body]) => (
-            <li key={title} className="grid gap-2 border-b border-ink/10 py-5 sm:grid-cols-12 sm:gap-8">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-teal/70 sm:col-span-2"></span>
+           <li key={title} className="grid gap-2 border-b border-ink/10 py-4 sm:grid-cols-12 sm:gap-6">
+              <span className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-teal/70 sm:col-span-2`}></span>
               <div className="sm:col-span-10">
-                <h3 className="text-lg text-ink">{title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink/60">{body}</p>
+                <h3 className={`${fontSize.lg} text-ink`}>{title}</h3>
+               <p className={`mt-1 ${fontSize.sm} leading-relaxed text-ink/60`}>{body}</p>
               </div>
             </li>
           ))}

@@ -6,6 +6,28 @@
     --font-main: "Inter Tight", sans-serif;
     --font-mono: "Inter Tight", sans-serif;
 
+    /* Fixed pixel type scale so sizes match across browsers and operating systems. */
+    --text-xs: 12px;
+    --text-xs--line-height: 16px;
+    --text-sm: 14px;
+    --text-sm--line-height: 20px;
+    --text-md: 16px;
+    --text-md--line-height: 24px;
+    --text-base: 16px;
+    --text-base--line-height: 24px;
+    --text-lg: 18px;
+    --text-lg--line-height: 28px;
+    --text-xl: 20px;
+    --text-xl--line-height: 28px;
+    --text-2xl: 24px;
+    --text-2xl--line-height: 32px;
+    --text-3xl: 30px;
+    --text-3xl--line-height: 36px;
+    --text-4xl: 36px;
+    --text-4xl--line-height: 40px;
+    --text-5xl: 48px;
+    --text-5xl--line-height: 48px;
+
     --color-ground: #061219;
     --color-primary: #0C1F27;
     --color-card: #14303A;
@@ -18,6 +40,7 @@
 
 @layer base {
     html {
+        font-size: 16px;
         scroll-behavior: smooth;
         -webkit-text-size-adjust: 100%;
     }
@@ -37,6 +60,13 @@
     select {
         font-family: inherit;
         letter-spacing: inherit;
+    }
+
+    /* Editorial inline links keep their underline but gain a usable tap area. */
+    a:has(.link-draw) {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
     }
 
     h1,
@@ -84,10 +114,6 @@
     .text-stroke-teal {
         color: transparent;
         -webkit-text-stroke: 1px rgba(92, 225, 230, 0.55);
-    }
-
-    .hero-line {
-        display: block;
     }
 
     .link-draw {

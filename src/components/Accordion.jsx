@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { Plus } from 'lucide-react'
+import { fontSize } from '../lib/typography'
 
 export default function Accordion({ items, defaultOpen = -1, headingLevel = 'h3' }) {
   const [openIndex, setOpenIndex] = useState(defaultOpen)
@@ -22,10 +23,10 @@ export default function Accordion({ items, defaultOpen = -1, headingLevel = 'h3'
                 onClick={() => setOpenIndex(open ? -1 : index)}
                 aria-expanded={open}
                 aria-controls={panelId}
-                className="group flex w-full items-start justify-between gap-6 py-5 text-left sm:py-6"
+               className="group flex w-full items-start justify-between gap-6 py-4 text-left sm:py-4"
               >
                 <span
-                  className={`max-w-2xl text-base leading-snug transition-colors duration-300 sm:text-lg ${
+                  className={`max-w-2xl ${fontSize.base} leading-snug transition-colors duration-300 ${fontSize['sm:lg']} ${
                     open ? 'text-ink' : 'text-ink/70 group-hover:text-ink/90'
                   }`}
                 >
@@ -33,7 +34,7 @@ export default function Accordion({ items, defaultOpen = -1, headingLevel = 'h3'
                 </span>
                 <Plus
                   aria-hidden="true"
-                  className={`mt-1 h-4 w-4 shrink-0 transition-all duration-300 ${
+                 className={`mt-1 h-4 w-4 shrink-0 transition-all duration-300 ${
                     open ? 'rotate-45 text-teal' : 'text-ink/60 group-hover:text-ink'
                   }`}
                 />
@@ -49,7 +50,7 @@ export default function Accordion({ items, defaultOpen = -1, headingLevel = 'h3'
               }`}
             >
               <div className="overflow-hidden">
-                <p className="max-w-2xl pb-7 pr-10 text-sm leading-relaxed text-ink/70">
+               <p className={`max-w-2xl pb-5 pr-10 ${fontSize.sm} leading-relaxed text-ink/70`}>
                   {item.answer}
                 </p>
               </div>

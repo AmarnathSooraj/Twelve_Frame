@@ -1,5 +1,6 @@
-import Reveal from '../../components/Reveal'
 import { site } from '../../content/site'
+import Reveal from '../../components/Reveal'
+import { fontSize } from '../../lib/typography'
 
 const facts = [
   { value: `${site.facts.turnaround} days`, label: 'from approved script to final files' },
@@ -10,18 +11,18 @@ const facts = [
 
 export default function Facts() {
   return (
-    <section className="border-t border-ink/10 px-6 py-14 sm:px-8 sm:py-16 lg:px-0">
-      <div className="lg:mx-auto lg:w-full lg:max-w-[90%] lg:px-10">
-        <div className="flex items-center justify-between">
-          {facts.map((fact, index) => (
-            <Reveal key={fact.label} delay={index * 80}>
-              <p className="font-display text-[clamp(1.6rem,2.9vw,2.5rem)] font-medium leading-none tracking-[-0.05em] text-ink">
+   <section className="border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
+     <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
+        <Reveal className="flex items-center justify-between" stagger={0.08}>
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <p className={`font-display ${fontSize['2xl']} font-medium leading-none tracking-[-0.05em] text-ink`}>
                 {fact.value}
               </p>
-              <p className="mt-3 max-w-[16rem] text-sm leading-relaxed text-ink/50">{fact.label}</p>
-            </Reveal>
+             <p className={`mt-3 max-w-[16rem] ${fontSize.sm} leading-relaxed text-ink/50`}>{fact.label}</p>
+            </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   )

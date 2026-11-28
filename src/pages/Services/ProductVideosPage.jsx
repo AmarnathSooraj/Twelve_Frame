@@ -1,5 +1,6 @@
 import ServicePageShell, { ServiceSection, CheckList } from '../../components/ServicePageShell'
 import { site } from '../../content/site'
+import { fontSize } from '../../lib/typography'
 
 export default function ProductVideosPage() {
   return (
@@ -50,7 +51,7 @@ title: 'Send us the product photos you already have.',
         title="What we need from you"
         intro="The better the photos, the less we have to invent."
       >
-        <p className="max-w-2xl text-sm leading-relaxed text-ink/65">
+        <p className={`max-w-2xl ${fontSize.sm} leading-relaxed text-ink/65`}>
           Clear photos of the product from at least four angles, on a plain background. If your
           product has small text on the label, send a close-up of it too. AI blurs small text, so we
           fix labels by hand.
@@ -58,25 +59,25 @@ title: 'Send us the product photos you already have.',
       </ServiceSection>
 
       <ServiceSection title="What it costs">
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div className="rounded-xl border border-ink/10 p-5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink/35">From</p>
-            <p className="mt-2 font-display text-3xl font-medium tracking-[-0.05em] text-ink">
+       <div className="grid gap-6 sm:grid-cols-2">
+         <div className="rounded-xl border border-ink/10 p-4">
+            <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>From</p>
+           <p className={`mt-2 font-display ${fontSize['3xl']} font-medium tracking-[-0.05em] text-ink`}>
               ₹{site.facts.productPrice}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-ink/50">for three videos</p>
+           <p className={`mt-2 ${fontSize.sm} leading-relaxed text-ink/50`}>for three videos</p>
           </div>
-          <div className="rounded-xl border border-ink/10 p-5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink/35">Ready in</p>
-            <p className="mt-2 font-display text-3xl font-medium tracking-[-0.05em] text-ink">
+         <div className="rounded-xl border border-ink/10 p-4">
+            <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>Ready in</p>
+           <p className={`mt-2 font-display ${fontSize['3xl']} font-medium tracking-[-0.05em] text-ink`}>
               {site.facts.turnaround}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-ink/50">working days</p>
+           <p className={`mt-2 ${fontSize.sm} leading-relaxed text-ink/50`}>working days</p>
           </div>
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-ink/45">
+       <p className={`mt-4 ${fontSize.sm} leading-relaxed text-ink/45`}>
           See the full{' '}
-          <a href="/pricing/" className="text-ink/70 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-teal">
+         <a href="/pricing/" className="inline-flex min-h-11 items-center text-ink/70 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-teal">
             pricing table
           </a>{' '}
           and what is included. {site.facts.gst}
@@ -84,7 +85,7 @@ title: 'Send us the product photos you already have.',
       </ServiceSection>
 
       <ServiceSection title="Good to know">
-        <p className="max-w-2xl text-sm leading-relaxed text-ink/65">
+        <p className={`max-w-2xl ${fontSize.sm} leading-relaxed text-ink/65`}>
           Product scenes, reflections and labels are the parts AI gets wrong most often. We check
           every frame and fix text and logos by hand before delivery. If a product needs to be shown
           exactly as it is, with no visual invention, say so on the first call.

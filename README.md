@@ -35,8 +35,28 @@ npm run lint
 | `/terms/` | Terms of business |
 
 The site is a client-side app with clean URLs. When deploying, make sure the host
-rewrites unknown paths to `index.html`. A Netlify rule is included at
-`public/_redirects`. For other hosts, add the same SPA fallback.
+rewrites unknown paths to `index.html`. `vercel.json` does this for Vercel (and
+keeps the trailing-slash URLs used by the sitemap and canonical tags); a Netlify
+rule is included at `public/_redirects`. For other hosts, add the same SPA fallback.
+
+## Deploy to Vercel
+
+The included `vercel.json` sets the build command (`npm run build`), output
+directory (`dist`), the SPA fallback and trailing-slash handling. To deploy:
+
+1. Push this repo to GitHub/GitLab/Bitbucket and import it at
+   <https://vercel.com/new>.
+2. Leave the framework preset, build command and output directory at their
+   detected values, then deploy.
+3. Add the production domain (e.g. `twelveframestudio.com`) under
+   **Settings → Domains**.
+
+Or deploy from the CLI:
+
+```bash
+npx vercel          # preview deployment
+npx vercel --prod   # production deployment
+```
 
 ## Where the copy lives
 
@@ -50,6 +70,23 @@ navigation are in `src/content/`:
 
 Per-page titles, descriptions, canonical URLs, Open Graph tags and JSON-LD are set
 with `src/components/Seo.jsx`.
+
+## Typography
+
+All font sizes come from one scale in `src/lib/typography.js`: `xs`, `sm`, `md`,
+`lg`, `base`, `xl`, `2xl`, `3xl`, `4xl`, `5xl`. Import `fontSize` and use a named token
+in `className`. Variant utilities are listed explicitly as keys such as
+`'sm:lg'` because Tailwind only generates classes it can see as literal strings —
+do not build them at runtime with ``sm:${fontSize.lg}``. The scale's pixel values
+(and line heights) are defined in `src/main.css` so text renders at the same size
+in every browser and OS, regardless of the system's default root font size.
+
+```jsx
+import { fontSize } from '../lib/typography'
+
+<h1 className={`font-display ${fontSize['4xl']}`}>…</h1>
+<p className={`${fontSize.sm} ${fontSize['sm:lg']}`}>…</p>
+```
 
 ## Fill before launch
 
