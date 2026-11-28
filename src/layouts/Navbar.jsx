@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { Link, useRouter } from '../lib/router'
+import Button from '../components/Button'
 import { navLinks, site } from '../content/site'
 import { fontSize } from '../lib/typography'
 
@@ -74,11 +75,11 @@ export default function Navbar() {
      <header className="sticky top-0 z-50">
         <div
           aria-hidden="true"
-         className={`pointer-events-none absolute inset-0 border-b transition-[translate,opacity,border-color,background-color] duration-500 ease-out ${solid ? 'translate-y-0 border-ink/10 bg-primary/55 opacity-100 backdrop-blur-2xl backdrop-saturate-150' : '-translate-y-full border-transparent bg-transparent opacity-0'
+         className={`pointer-events-none absolute inset-0 border-b transition-[translate,opacity,border-color,background-color] duration-500 ease-out ${solid ? 'translate-y-0 border-ink/[0.08] bg-primary/25 opacity-100 backdrop-blur-xl backdrop-saturate-150' : '-translate-y-full border-transparent bg-transparent opacity-0'
             }`}
         />
 
-       <div className="relative flex h-16 items-center justify-between gap-6 px-6 sm:px-8 lg:mx-auto lg:h-[72px] lg:w-full lg:px-10 2xl:max-w-[1440px]">
+       <div className="relative flex h-16 items-center justify-between gap-4 sm:gap-6 px-6 sm:px-8 lg:mx-auto lg:h-[72px] lg:w-full lg:px-10 2xl:max-w-[1440px]">
          <Link href="/" className="flex min-h-11 items-center gap-3" aria-label="Twelve Frame Studio home">
             <span className="flex flex-col">
               <span className={`font-mono ${fontSize.xs} uppercase leading-tight tracking-[0.18em] text-ink`}>
@@ -90,12 +91,12 @@ export default function Navbar() {
             </span>
           </Link>
 
-         <nav className="hidden min-w-0 items-center gap-5 lg:flex" aria-label="Main">
+         <nav className="hidden min-w-0 items-center gap-4 sm:gap-5 lg:flex" aria-label="Main">
             {desktopLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-               className={`inline-flex min-h-11 items-center ${fontSize.sm} transition-colors duration-300 ${isActive(link.href) ? 'text-teal' : 'text-ink/55 hover:text-ink'
+               className={`inline-flex min-h-11 items-center [-webkit-text-stroke:0.4px_currentColor] ${fontSize.sm} tracking-[0.08em] transition-colors duration-300 ${isActive(link.href) ? 'text-teal' : 'text-ink/55 hover:text-ink'
                   }`}
               >
                 {link.label}
@@ -104,22 +105,16 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden lg:block">
-            <a
-              href={site.calendly}
-              target="_blank"
-              rel="noreferrer"
-             className={`group inline-flex min-h-11 items-center gap-2 ${fontSize.sm} text-ink transition-colors hover:text-teal`}
-            >
+            <Button href={site.calendly} target="_blank" rel="noreferrer">
               Book a call
-             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
+            </Button>
           </div>
 
           <button
             ref={toggleRef}
             type="button"
             onClick={() => (open ? close() : setOpen(true))}
-            className={`-mr-2 grid h-11 w-11 place-items-center transition-colors duration-300 lg:hidden ${open ? 'text-teal' : 'text-ink hover:text-teal'
+            className={`-mr-2 glass grid h-11 w-11 place-items-center rounded-full transition-colors duration-300 lg:hidden ${open ? 'text-teal' : 'text-ink hover:text-teal'
               }`}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
@@ -146,7 +141,7 @@ export default function Navbar() {
         inert={!open}
         aria-hidden={!open}
         aria-label="Mobile menu"
-        className={`fixed inset-0 z-40 overflow-y-auto bg-primary/90 backdrop-blur-2xl outline-none transition-opacity duration-300 lg:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'
+        className={`fixed inset-0 z-40 overflow-y-auto bg-primary/50 backdrop-blur-2xl outline-none transition-opacity duration-300 lg:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'
           }`}
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -173,7 +168,7 @@ export default function Navbar() {
                   >
 
                     <span
-                     className={`font-display ${fontSize['2xl']} ${fontSize['sm:3xl']} ${fontSize['landscape:xl']} font-medium leading-[0.95] tracking-[-0.05em] transition-colors duration-300 group-hover:text-teal ${isActive(link.href) ? 'text-teal' : 'text-ink'
+                     className={`font-display ${fontSize['2xl']} ${fontSize['sm:3xl']} ${fontSize['landscape:xl']} [-webkit-text-stroke:0.5px_currentColor] font-medium leading-[0.95] tracking-[0.01em] transition-colors duration-300 group-hover:text-teal ${isActive(link.href) ? 'text-teal' : 'text-ink'
                         }`}
                     >
                       {link.label}
@@ -186,26 +181,15 @@ export default function Navbar() {
           </nav>
 
           <div>
-            <a
-              href={site.calendly}
-              target="_blank"
-              rel="noreferrer"
-              onClick={close}
-             className="group flex items-center justify-between border border-ink/15 px-5 py-3 transition-colors duration-300 hover:border-teal/60"
-            >
-              <span className={`font-mono ${fontSize.xs} uppercase tracking-[0.18em] text-ink`}>
-                Book a call
-              </span>
-             <span className="grid h-9 w-9 place-items-center rounded-full bg-teal text-ground transition-transform duration-300 group-hover:-rotate-45">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </a>
+            <Button href={site.calendly} target="_blank" rel="noreferrer" onClick={close} className="w-full">
+              Book a call
+            </Button>
 
-           <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-ink/10 pt-4">
+           <div className="mt-2.5 sm:mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-ink/10 pt-4">
               <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.18em] text-ink/35`}>
                 {site.city} · Working worldwide
               </p>
-             <div className="flex items-center gap-5">
+             <div className="flex items-center gap-4 sm:gap-5">
                 {site.socials.map((social) => (
                   <a
                     key={social.label}

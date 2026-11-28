@@ -2,7 +2,6 @@ import Seo from '../../components/Seo'
 import Hero from './Hero'
 import Process from './Process'
 import Work from './Work'
-import AIVideo from './AIVideo'
 import WhyTwelve from './WhyTwelve'
 import FAQ from './FAQ'
 import CTA from './CTA'
@@ -30,7 +29,7 @@ export default function HomePage() {
       {/* <Facts /> */}
       <Work />
       <Process />
-      <AIVideo />
+      {/* <AIVideo /> */}
       <WhyTwelve />
       <FAQ />
       <CTA />

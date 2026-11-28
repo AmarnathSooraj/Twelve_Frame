@@ -11,7 +11,7 @@ const facts = [
 
 export default function Facts() {
   return (
-   <section className="border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
+   <section className="glass-section border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
      <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
         <Reveal className="flex items-center justify-between" stagger={0.08}>
           {facts.map((fact) => (

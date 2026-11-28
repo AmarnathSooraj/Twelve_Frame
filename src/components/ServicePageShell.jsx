@@ -29,11 +29,11 @@ export default function ServicePageShell({
         </Button>
       </PageHeader>
 
-     <div className="px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+     <div className="glass-section px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
        <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           {meta.length ? (
             <Reveal>
-             <dl className="grid gap-6 border-y border-ink/10 py-4 sm:grid-cols-3">
+             <dl className="glass-soft grid gap-4 sm:gap-6 rounded-xl px-4 py-4 sm:grid-cols-3">
                 {meta.map((item) => (
                   <div key={item.label}>
                     <dt className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>
@@ -46,7 +46,7 @@ export default function ServicePageShell({
             </Reveal>
           ) : null}
 
-         <div className="mt-8 flex flex-col gap-8 sm:mt-10 sm:gap-10">{children}</div>
+         <div className="mt-8 flex flex-col gap-5 sm:gap-8 sm:mt-10 sm:gap-10">{children}</div>
         </div>
       </div>
 
@@ -60,13 +60,13 @@ export function ServiceSection({ title, intro, children, aside, reveal = true })
   const ContentTag = reveal ? Reveal : 'div'
 
   return (
-   <section className="grid gap-6 lg:grid-cols-12 lg:gap-6">
+   <section className="grid gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-6">
       <ContentTag className="lg:col-span-4">
         <h2 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.045em] text-ink`}>
           {title}
         </h2>
         {intro ? (
-         <p className={`mt-4 max-w-sm ${fontSize.sm} leading-relaxed text-ink/45`}>{intro}</p>
+         <p className={`mt-2.5 sm:mt-4 max-w-sm ${fontSize.sm} leading-relaxed text-ink/45`}>{intro}</p>
         ) : null}
         {aside}
       </ContentTag>
@@ -79,11 +79,11 @@ export function ServiceSection({ title, intro, children, aside, reveal = true })
 
 export function CheckList({ items }) {
   return (
-    <ul className="border-t border-ink/15">
+    <ul className="glass-soft rounded-xl px-4 py-2">
       {items.map((item) => (
         <li
           key={item}
-         className={`flex gap-4 border-b border-ink/10 py-3 ${fontSize.sm} leading-relaxed text-ink/70`}
+         className={`flex gap-4 border-b border-ink/[0.08] py-3 last:border-b-0 ${fontSize.sm} leading-relaxed text-ink/70`}
         >
          <span aria-hidden="true" className="mt-2 h-1 w-4 shrink-0 bg-teal/60" />
           {item}

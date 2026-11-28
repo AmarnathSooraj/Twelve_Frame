@@ -38,6 +38,25 @@
     --color-line: rgba(237, 247, 247, 0.1);
 }
 
+/* The small steps of the scale are too tight on a phone: body copy sits at 14px
+   and labels at 12px. Override the theme variables below the `sm` breakpoint so
+   every `text-xs`/`text-sm`/etc. utility scales up in one place, while `sm:`
+   utilities keep their original values on larger screens. */
+@media (max-width: 639px) {
+    :root {
+        --text-xs: 13px;
+        --text-xs--line-height: 18px;
+        --text-sm: 16px;
+        --text-sm--line-height: 24px;
+        --text-md: 17px;
+        --text-md--line-height: 26px;
+        --text-base: 17px;
+        --text-base--line-height: 26px;
+        --text-lg: 19px;
+        --text-lg--line-height: 28px;
+    }
+}
+
 @layer base {
     html {
         font-size: 16px;
@@ -46,10 +65,15 @@
     }
 
     body {
-        background-color: var(--color-ground);
         color: var(--color-ink);
+        background-color: var(--color-ground);
+        background-image:
+            radial-gradient(ellipse 60rem 42rem at 8% -8%, rgba(92, 225, 230, 0.11), transparent 72%),
+            radial-gradient(ellipse 48rem 36rem at 96% 14%, rgba(255, 122, 89, 0.055), transparent 74%),
+            linear-gradient(165deg, #061219 0%, #0a1d25 48%, #061219 100%);
+        background-attachment: fixed;
         font-family: var(--font-main);
-        letter-spacing: -0.025em;
+        letter-spacing: 0.01em;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
     }
@@ -91,17 +115,17 @@
     }
 
     ::-webkit-scrollbar-track {
-        background: var(--color-ground);
+        background: rgba(237, 247, 247, 0.02);
     }
 
     ::-webkit-scrollbar-thumb {
-        background: #1f424d;
+        background: rgba(237, 247, 247, 0.14);
         border-radius: 999px;
         border: 2px solid var(--color-ground);
     }
 
     ::-webkit-scrollbar-thumb:hover {
-        background: #2b5a66;
+        background: rgba(92, 225, 230, 0.28);
     }
 }
 
@@ -139,36 +163,69 @@
         transform-origin: left;
     }
 
-}
+    /* The app shell is translucent but has no backdrop-filter: the mobile menu
+       uses position: fixed and must stay anchored to the viewport. */
+    .app-shell {
+        background: linear-gradient(180deg, rgba(12, 31, 39, 0.5), rgba(6, 18, 25, 0.2));
+        border: 1px solid rgba(237, 247, 247, 0.08);
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.28);
+    }
 
-@layer utilities {
+    /* Frosted surfaces: low-opacity fills, soft borders and a single quiet
+       inner highlight. No bright outer glow. */
     .glass {
-        background: linear-gradient(135deg, rgba(237, 247, 247, 0.08), rgba(237, 247, 247, 0.02));
-        border: 1px solid rgba(237, 247, 247, 0.1);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        box-shadow: 0 8px 32px rgba(6, 18, 25, 0.18), inset 0 1px 0 rgba(237, 247, 247, 0.06);
+        background: linear-gradient(145deg, rgba(237, 247, 247, 0.075), rgba(237, 247, 247, 0.02));
+        border: 1px solid rgba(237, 247, 247, 0.12);
+        -webkit-backdrop-filter: blur(20px) saturate(135%);
+        backdrop-filter: blur(20px) saturate(135%);
+        box-shadow: 0 12px 40px rgba(3, 12, 17, 0.18), inset 0 1px 0 rgba(237, 247, 247, 0.06);
     }
 
     .glass-soft {
-        background: linear-gradient(135deg, rgba(237, 247, 247, 0.05), rgba(237, 247, 247, 0.015));
-        border: 1px solid rgba(237, 247, 247, 0.08);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: linear-gradient(145deg, rgba(237, 247, 247, 0.045), rgba(237, 247, 247, 0.012));
+        border: 1px solid rgba(237, 247, 247, 0.085);
+        -webkit-backdrop-filter: blur(14px) saturate(125%);
+        backdrop-filter: blur(14px) saturate(125%);
         box-shadow: inset 0 1px 0 rgba(237, 247, 247, 0.04);
+    }
+
+    /* Full-width page bands. Cards inside keep their own glass; this frosts the
+       section itself over the page gradient. The top border stays in markup. */
+    .glass-section {
+        background: linear-gradient(
+            150deg,
+            rgba(237, 247, 247, 0.055),
+            rgba(237, 247, 247, 0.015) 60%,
+            rgba(6, 18, 25, 0.06)
+        );
+        -webkit-backdrop-filter: blur(16px) saturate(125%);
+        backdrop-filter: blur(16px) saturate(125%);
+        box-shadow: inset 0 1px 0 rgba(237, 247, 247, 0.035);
+    }
+
+    /* Teal-edged variant for primary actions. */
+    .glass-teal {
+        border-color: rgba(92, 225, 230, 0.28);
+    }
+
+    .glass-teal:hover,
+    .glass-teal:focus-visible {
+        border-color: rgba(92, 225, 230, 0.5);
+    }
+
+    .glass-hover {
+        transition: border-color 300ms ease, background 300ms ease, box-shadow 300ms ease;
+    }
+
+    .glass-hover:hover,
+    .glass-hover:focus-within {
+        border-color: rgba(92, 225, 230, 0.3);
+        background: linear-gradient(145deg, rgba(237, 247, 247, 0.065), rgba(92, 225, 230, 0.02));
+        box-shadow: inset 0 1px 0 rgba(237, 247, 247, 0.07);
     }
 }
 
-/* Panel section theme: primary surface with light text. */
-.section-light {
-    --color-ink: #edf7f7;
-    --color-teal: #5ce1e6;
-
-    background-color: var(--color-primary);
-    color: var(--color-ink);
-}
-
-/* Keeps media overlays light inside a light section. */
+/* Keeps media overlays light inside a dark panel. */
 .on-dark {
     --color-ink: #edf7f7;
     --color-teal: #5ce1e6;

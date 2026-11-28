@@ -13,6 +13,29 @@ npm run preview  # preview the production build
 npm run lint
 ```
 
+## Surfaces
+
+The frosted-glass utilities live in `src/main.css`: `glass-section` for full-width
+page bands, `glass` and `glass-soft` for cards and controls. The page-header and
+video hero keep their own treatments.
+
+## UI testing
+
+Playwright end-to-end tests run in Chromium at a phone viewport (iPhone 13). They
+check that every page renders without horizontal overflow, that the mobile text
+scale is applied, that form controls are large enough to avoid iOS zoom, and that
+the mobile menu navigates.
+
+```bash
+npx playwright install chromium   # once, before the first run
+npm run test:e2e
+```
+
+Playwright starts the Vite dev server itself on port 5174 and saves traces and
+screenshots for failures in `test-results/`. The suite blocks external requests
+and video downloads so it stays fast and works offline. Tests live in
+`tests/mobile.spec.js`; `playwright.config.js` holds the browser and server setup.
+
 ## Pages
 
 | URL | Page |
@@ -79,7 +102,9 @@ in `className`. Variant utilities are listed explicitly as keys such as
 `'sm:lg'` because Tailwind only generates classes it can see as literal strings —
 do not build them at runtime with ``sm:${fontSize.lg}``. The scale's pixel values
 (and line heights) are defined in `src/main.css` so text renders at the same size
-in every browser and OS, regardless of the system's default root font size.
+in every browser and OS, regardless of the system's default root font size. The
+small steps (`xs`–`lg`) are bumped in a mobile media query in the same file for
+readability on phones; `sm:` utilities still take over from 640px upwards.
 
 ```jsx
 import { fontSize } from '../lib/typography'

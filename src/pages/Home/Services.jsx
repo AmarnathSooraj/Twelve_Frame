@@ -9,7 +9,7 @@ export default function Services() {
   return (
     <section
       id="services"
-     className="scroll-mt-24 border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]"
+     className="glass-section scroll-mt-24 border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]"
     >
      <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
       <div>
@@ -19,12 +19,12 @@ title="What we make"
         />
       </div>
 
-     <Reveal className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2" stagger={0.08}>
+     <Reveal className="mt-4 grid gap-3 sm:mt-8 sm:grid-cols-2" stagger={0.08}>
         {services.map((service) => (
           <div key={service.slug}>
             <Link
               href={service.slug}
-             className="group relative flex h-full min-h-[20rem] flex-col justify-end overflow-hidden rounded-2xl border border-ink/10 bg-black p-5 transition-all duration-500 hover:-translate-y-1 hover:border-teal/40 sm:min-h-[22rem] sm:p-6"
+             className="group relative flex h-full min-h-[20rem] flex-col justify-end overflow-hidden glass-soft glass-hover rounded-2xl p-5 transition-all duration-500 hover:-translate-y-1 hover:border-teal/40 sm:min-h-[22rem] sm:p-6"
             >
               <img
                 src={service.media}
@@ -35,11 +35,11 @@ title="What we make"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-ground/85 via-ground/40 to-transparent"
               />
 
              <div className="relative mb-auto flex items-start justify-end gap-4">
-               <span className="grid h-10 w-10 place-items-center rounded-full border border-ink/20 bg-ground/30 text-ink/60 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-teal group-hover:text-teal">
+               <span className="grid h-10 w-10 place-items-center glass rounded-full text-ink/60 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-teal/50 group-hover:text-teal">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </div>
@@ -51,7 +51,7 @@ title="What we make"
                <p className={`mt-3 max-w-md ${fontSize.sm} leading-relaxed text-ink/65`}>
                   {service.short}
                 </p>
-               <div className={`mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink/10 pt-3 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/40`}>
+               <div className={`mt-2.5 sm:mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink/10 pt-3 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/40`}>
                   <span>{service.deliverable}</span>
                   <span className="text-teal/70">From ₹{service.price}</span>
                 </div>
@@ -62,7 +62,7 @@ title="What we make"
       </Reveal>
 
       <Reveal>
-       <div className="mt-3 flex flex-col gap-5 rounded-2xl border border-ink/10 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+       <div className="mt-3 glass-soft flex flex-col gap-4 sm:gap-5 rounded-2xl px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className={`max-w-2xl ${fontSize.sm} leading-relaxed text-ink/60`}>
             <span className="text-ink">For agencies.</span> We make the videos, you deliver them
             under your name. Same quality, your client never sees us.

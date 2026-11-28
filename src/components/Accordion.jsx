@@ -8,14 +8,14 @@ export default function Accordion({ items, defaultOpen = -1, headingLevel = 'h3'
   const Heading = headingLevel
 
   return (
-    <div className="border-t border-ink/15">
+    <div className="glass-soft rounded-2xl px-4 sm:px-5">
       {items.map((item, index) => {
         const open = openIndex === index
         const panelId = `${baseId}-panel-${index}`
         const buttonId = `${baseId}-button-${index}`
 
         return (
-          <div key={item.question} className="border-b border-ink/10">
+          <div key={item.question} className="border-b border-ink/[0.08] last:border-b-0">
             <Heading>
               <button
                 id={buttonId}
@@ -23,7 +23,7 @@ export default function Accordion({ items, defaultOpen = -1, headingLevel = 'h3'
                 onClick={() => setOpenIndex(open ? -1 : index)}
                 aria-expanded={open}
                 aria-controls={panelId}
-               className="group flex w-full items-start justify-between gap-6 py-4 text-left sm:py-4"
+               className="group flex w-full items-start justify-between gap-4 sm:gap-6 py-4 text-left sm:py-4"
               >
                 <span
                   className={`max-w-2xl ${fontSize.base} leading-snug transition-colors duration-300 ${fontSize['sm:lg']} ${
@@ -50,7 +50,7 @@ export default function Accordion({ items, defaultOpen = -1, headingLevel = 'h3'
               }`}
             >
               <div className="overflow-hidden">
-               <p className={`max-w-2xl pb-5 pr-10 ${fontSize.sm} leading-relaxed text-ink/70`}>
+               <p className={`max-w-2xl pb-5 pr-10 ${fontSize.sm} leading-relaxed text-ink/70 ${fontSize['lg:base']}`}>
                   {item.answer}
                 </p>
               </div>

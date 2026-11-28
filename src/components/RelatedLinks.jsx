@@ -15,14 +15,14 @@ export default function RelatedLinks({ workHref = '/work/' } = {}) {
   )
 
   return (
-   <section className="border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
+   <section className="glass-section border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
      <div className="mx-auto w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
        <Reveal className="grid gap-3 sm:grid-cols-3" stagger={0.08}>
           {links.map((link) => (
             <div key={link.href + link.label}>
               <Link
                 href={link.href}
-               className="group flex h-full flex-col justify-between gap-6 rounded-xl border border-ink/10 p-4 transition-colors hover:border-teal/40"
+               className="glass-soft glass-hover group flex h-full flex-col justify-between gap-4 sm:gap-6 rounded-xl p-4"
               >
                <span className="flex items-start justify-between gap-4">
                   <span className={`font-display ${fontSize.xl} font-medium tracking-[-0.04em] text-ink`}>

@@ -19,7 +19,7 @@ title="Privacy policy"
         image="/media/mars-opposition.jpg"
       />
 
-     <section className="border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
+     <section className="glass-section border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
        <div className={`space-y-5 ${fontSize.sm} leading-relaxed text-ink/65 lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10`}>
           <div>
             <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.18em] text-ink/35`}>
@@ -28,7 +28,7 @@ title="Privacy policy"
           </div>
 
           <div>
-           <div className="space-y-3">
+           <div className="space-y-2.5 sm:space-y-3">
               <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 Who we are
               </h2>
@@ -44,7 +44,7 @@ title="Privacy policy"
           </div>
 
           <div>
-           <div className="space-y-3">
+           <div className="space-y-2.5 sm:space-y-3">
               <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 What we collect
               </h2>
@@ -58,7 +58,7 @@ title="Privacy policy"
           </div>
 
           <div>
-           <div className="space-y-3">
+           <div className="space-y-2.5 sm:space-y-3">
               <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 Why we use it
               </h2>
@@ -71,7 +71,7 @@ title="Privacy policy"
           </div>
 
           <div>
-           <div className="space-y-3">
+           <div className="space-y-2.5 sm:space-y-3">
               <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 Analytics
               </h2>
@@ -84,7 +84,7 @@ title="Privacy policy"
           </div>
 
           <div>
-           <div className="space-y-3">
+           <div className="space-y-2.5 sm:space-y-3">
               <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 How long we keep it
               </h2>
@@ -97,7 +97,7 @@ title="Privacy policy"
           </div>
 
           <div>
-           <div className="space-y-3">
+           <div className="space-y-2.5 sm:space-y-3">
               <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 Your rights
               </h2>
@@ -112,7 +112,7 @@ title="Privacy policy"
           </div>
 
           <div>
-           <div className="space-y-3">
+           <div className="space-y-2.5 sm:space-y-3">
               <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 Sharing
               </h2>
@@ -125,7 +125,7 @@ title="Privacy policy"
           </div>
 
           <div>
-           <div className="space-y-3">
+           <div className="space-y-2.5 sm:space-y-3">
               <h2 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                 Changes
               </h2>

@@ -40,11 +40,11 @@ export default function FaqPage() {
         </Button>
       </PageHeader>
 
-     <section className="border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+     <section className="glass-section border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
        <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           <Accordion items={faqs} defaultOpen={0} headingLevel="h2" />
 
-         <div className="mt-6 flex flex-wrap items-center gap-4">
+         <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-4">
             <Button href="/contact/">Still have a question?</Button>
             <Button href={whatsappHref} variant="outline">
               Message us on WhatsApp

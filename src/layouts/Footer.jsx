@@ -1,132 +1,148 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, MapPin } from 'lucide-react'
 import { Link } from '../lib/router'
 import { legalLinks, site } from '../content/site'
 import { fontSize } from '../lib/typography'
+import LogoMark from '../components/LogoMark'
 
 const columns = [
   {
-    title: 'Studio',
+    title: 'Explore',
     links: [
       { label: 'Services', href: '/services/' },
-      { label: 'Works', href: '/work/' },
+      { label: 'Work', href: '/work/' },
       { label: 'Pricing', href: '/pricing/' },
       { label: 'About', href: '/about/' },
+      { label: 'FAQ', href: '/faq/' },
     ],
   },
   {
     title: 'More',
     links: [
-      { label: 'FAQ', href: '/faq/' },
       { label: 'For agencies', href: '/for-agencies/' },
       { label: 'Contact', href: '/contact/' },
+      ...site.socials.map((social) => ({
+        label: social.label,
+        href: social.href,
+        external: true,
+      })),
     ],
   },
 ]
 
+const hasWhatsapp = site.whatsapp && !site.whatsapp.includes('[')
+const hasGstin = site.gstin && !site.gstin.includes('[')
+
+function FooterLink({ href, children, external = false }) {
+  const className = `block py-1.5 ${fontSize.sm} text-ink/55 transition-colors hover:text-ink`
+
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noreferrer" className={className}>
+        {children}
+      </a>
+    )
+  }
+
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  )
+}
+
 export default function Footer() {
   return (
-   <footer className="relative overflow-hidden border-t border-ink/10 px-6 pt-10 sm:px-8 sm:pt-12 lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10 lg:pt-14">
-     <div className="relative grid gap-8 lg:grid-cols-12 lg:gap-6">
-        <div className="lg:col-span-5">
-         <Link href="/" className="flex min-h-11 items-center gap-3" aria-label="Twelve Frame Studio home">
-            <span className={`font-mono ${fontSize.xs} uppercase leading-tight tracking-[0.18em] text-ink`}>
-              Twelve Frame Studio
-            </span>
-          </Link>
+    <footer className="glass-soft px-6 py-12 sm:px-8 lg:px-10 lg:py-16">
+      <div className="mx-auto w-full max-w-[1440px]">
+        <div className="grid gap-10 md:grid-cols-3 md:gap-10">
+          <div>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3"
+              aria-label="Twelve Frame Studio home"
+            >
+              <span className="glass grid h-10 w-10 shrink-0 place-items-center rounded-lg">
+                <LogoMark className="h-6 w-6" />
+              </span>
+              <span className={`font-display ${fontSize.lg} font-medium text-ink`}>
+                Twelve Frame Studio
+              </span>
+            </Link>
 
-         <p className={`mt-3 max-w-xs ${fontSize.base} leading-relaxed text-ink/45`}>
-            AI video production for marketing teams.
-          </p>
+            <p className={`mt-2.5 sm:mt-4 max-w-xs text-pretty ${fontSize.sm} leading-relaxed text-ink/55`}>
+              AI video production for marketing teams. Ads, product videos, reels and explainers,
+              checked frame by frame.
+            </p>
 
-          <a
-            href={`mailto:${site.email}`}
-           className={`group mt-4 inline-flex items-center gap-2 font-mono ${fontSize.lg} tracking-[0.02em] text-ink transition-colors hover:text-teal`}
-          >
-            <span className="link-draw">{site.displayEmail}</span>
-           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
+            <a
+              href={`mailto:${site.email}`}
+              className={`mt-2.5 sm:mt-4 inline-flex items-center gap-2 ${fontSize.sm} text-ink/70 transition-colors hover:text-ink`}
+            >
+              <span className="link-draw">{site.displayEmail}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
 
-         <p className={`mt-3 font-mono ${fontSize.xs} uppercase tracking-[0.14em] text-ink/45`}>
-            WhatsApp: {site.whatsapp}
-          </p>
-        </div>
+            <p className={`mt-3 inline-flex items-center gap-2 font-mono ${fontSize.xs} uppercase tracking-[0.12em] text-ink/40`}>
+              <MapPin className="h-3.5 w-3.5" />
+              {site.city}, India
+            </p>
+            {hasWhatsapp ? (
+              <p className={`mt-2 font-mono ${fontSize.xs} uppercase tracking-[0.12em] text-ink/40`}>
+                WhatsApp: {site.whatsapp}
+              </p>
+            ) : null}
+          </div>
 
-       <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:col-span-7">
           {columns.map((column) => (
-            <div key={column.title}>
-              <h2 className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/30`}>
+            <section key={column.title}>
+              <h2 className={`font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/40`}>
                 {column.title}
               </h2>
-             <ul className="mt-2 flex flex-col">
+              <ul className="mt-3">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <Link
-                      href={link.href}
-                     className={`group inline-flex min-h-11 items-center gap-2 ${fontSize.base} text-ink/55 transition-colors hover:text-ink`}
-                    >
+                    <FooterLink href={link.href} external={link.external}>
                       {link.label}
-                     <ArrowUpRight className="h-3 w-3 opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
-                    </Link>
+                    </FooterLink>
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
           ))}
-
-          <div>
-            <h2 className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/30`}>
-              Elsewhere
-            </h2>
-           <ul className="mt-2 flex flex-col">
-              {site.socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                   className={`group inline-flex min-h-11 items-center gap-2 ${fontSize.base} text-ink/55 transition-colors hover:text-ink`}
-                  >
-                    {social.label}
-                   <ArrowUpRight className="h-3 w-3 opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="sm:col-span-1">
-            <h2 className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/30`}>
-              Based in
-            </h2>
-           <p className={`mt-3 ${fontSize.sm} leading-relaxed text-ink/55`}>
-              {site.city}, India
-              <br />
-              Working with clients everywhere
-            </p>
-          </div>
         </div>
-      </div>
 
-     <div className="relative mt-10 select-none sm:mt-10" aria-hidden="true">
-       <p className={`whitespace-nowrap text-center font-display ${fontSize['2xl']} ${fontSize['sm:3xl']} ${fontSize['lg:4xl']} font-medium uppercase leading-[0.8] tracking-[-0.06em] text-ink/[0.07] md:text-left`}>
-          Twelve <span className="text-stroke-teal opacity-70">Frame</span>
-        </p>
-      </div>
-
-     <div className="relative mt-4 flex flex-col gap-4 border-t border-ink/10 py-4 md:mt-6">
-       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className={`text-center font-mono ${fontSize.xs} uppercase tracking-[0.14em] text-ink/30 md:text-left`}>
-            © {new Date().getFullYear()} {site.legalName}. All rights reserved.
-          </p>
-         <div className={`flex flex-wrap items-center justify-center gap-3 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/35 sm:justify-end`}>
+        <div className="mt-12 flex flex-col gap-4 border-t border-ink/[0.08] pt-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.12em] text-ink/40`}>
+              © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+            </p>
+            {hasGstin ? (
+              <p className={`mt-1 font-mono ${fontSize.xs} tracking-[0.08em] text-ink/30`}>
+                GSTIN {site.gstin}
+              </p>
+            ) : null}
+          </div>
+          <div className={`flex flex-wrap items-center gap-x-6 gap-y-2 font-mono ${fontSize.xs} uppercase tracking-[0.12em] text-ink/40`}>
             {legalLinks.map((link) => (
-             <Link key={link.href} href={link.href} className="inline-flex min-h-11 items-center transition-colors hover:text-teal">
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex items-center transition-colors hover:text-ink"
+              >
                 {link.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="group inline-flex items-center gap-2 transition-colors hover:text-ink"
+              aria-label="Back to top"
+            >
+              Back to top
+              <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
+            </button>
           </div>
         </div>
-        <p className={`text-center font-mono ${fontSize.xs} leading-relaxed tracking-[0.08em] text-ink/25 md:text-left`}>
-          Twelve Frame Studio is a brand of {site.legalName}. GSTIN {site.gstin}.
-        </p>
       </div>
     </footer>
   )

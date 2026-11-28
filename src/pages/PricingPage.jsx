@@ -63,11 +63,11 @@ title="AI video pricing"
         </Button>
       </PageHeader>
 
-     <section className="border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+     <section className="glass-section border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
        <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           <Reveal>
-            <div className="hidden border-t border-ink/15 lg:block">
-             <div className={`grid grid-cols-12 gap-6 border-b border-ink/10 py-3 font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>
+            <div className="glass-soft hidden rounded-2xl px-5 py-2 lg:block">
+             <div className={`grid grid-cols-12 gap-4 sm:gap-6 border-b border-ink/10 py-3 font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>
                 <span className="col-span-3">Project</span>
                 <span className="col-span-5">What you get</span>
                 <span className="col-span-2">From</span>
@@ -76,7 +76,7 @@ title="AI video pricing"
               {rows.map((row) => (
                 <div
                   key={row.project}
-                 className="grid grid-cols-12 items-start gap-6 border-b border-ink/10 py-4"
+                 className="grid grid-cols-12 items-start gap-4 sm:gap-6 border-b border-ink/10 py-4"
                 >
                   <p className={`col-span-3 font-display ${fontSize.xl} font-medium tracking-[-0.035em] text-ink`}>
                     {row.project}
@@ -94,7 +94,7 @@ title="AI video pricing"
          <Reveal className="grid gap-3 sm:grid-cols-2 lg:hidden" stagger={0.08}>
             {rows.map((row) => (
               <div key={row.project}>
-               <div className="flex h-full flex-col rounded-2xl border border-ink/10 p-4">
+               <div className="glass-soft glass-hover flex h-full flex-col rounded-2xl p-4">
                   <h2 className={`font-display ${fontSize.xl} font-medium tracking-[-0.035em] text-ink`}>
                     {row.project}
                   </h2>
@@ -114,12 +114,12 @@ title="AI video pricing"
           </Reveal>
 
           <Reveal>
-           <p className={`mt-4 ${fontSize.sm} leading-relaxed text-ink/45`}>
+           <p className={`mt-2.5 sm:mt-4 ${fontSize.sm} leading-relaxed text-ink/45`}>
               Working outside India? We quote in US dollars too.
             </p>
           </Reveal>
 
-         <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-10">
+         <div className="mt-8 grid gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
             <Reveal className="lg:col-span-4">
               <h2 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.045em] text-ink`}>
                 How payment and changes work
@@ -127,7 +127,7 @@ title="AI video pricing"
             </Reveal>
 
             <div className="lg:col-span-8">
-              <Reveal className="border-t border-ink/15">
+              <Reveal className="glass-soft rounded-2xl px-5 py-2">
                 {[
                   [
                     'Payment',
@@ -156,7 +156,7 @@ title="AI video pricing"
               </Reveal>
 
               <Reveal>
-               <div className="mt-5 flex flex-wrap items-center gap-4">
+               <div className="mt-3 sm:mt-5 flex flex-wrap items-center gap-4">
                   <Button href="/contact/">Get a quote for your project</Button>
                   <Link
                     href="/faq/"

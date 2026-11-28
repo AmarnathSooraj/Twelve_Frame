@@ -12,7 +12,7 @@ const featured = projects.slice(0, 3)
 function ProjectCard({ project }) {
   const badge = project.badge ?? (project.slug ? 'Case study' : 'Concept')
   const inner = (
-    <article className="group relative h-full overflow-hidden rounded-2xl border border-ink/10">
+    <article className="group relative h-full overflow-hidden glass-soft glass-hover rounded-2xl">
       <AmbientVideo
         src={project.video}
         poster={project.media}
@@ -24,13 +24,13 @@ function ProjectCard({ project }) {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ground via-ground/35 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ground/85 via-ground/30 to-transparent"
         />
 
        <div className="relative flex h-full flex-col justify-between p-4 sm:p-5">
          <div className="flex items-center justify-between gap-3">
             <span
-             className={`rounded-full border bg-ground/45 px-3 py-1 font-mono ${fontSize.xs} uppercase tracking-[0.18em] ${
+             className={`glass rounded-full px-3 py-1 font-mono ${fontSize.xs} uppercase tracking-[0.18em] ${
                 project.slug
                   ? 'border-teal/30 text-teal'
                   : 'border-ink/15 text-ink/60'
@@ -48,7 +48,7 @@ function ProjectCard({ project }) {
              <h3 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.04em] text-ink transition-colors duration-300 group-hover:text-teal`}>
                 {project.title}
               </h3>
-             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/20 bg-ground/45 text-ink/80 transition-all duration-300 group-hover:border-teal group-hover:bg-teal group-hover:text-ground">
+             <span className="grid h-10 w-10 shrink-0 place-items-center glass rounded-full text-ink/80 transition-all duration-300 group-hover:border-teal/50 group-hover:bg-teal/15 group-hover:text-teal">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
             </div>
@@ -71,10 +71,10 @@ export default function Work() {
   return (
     <section
       id="work"
-     className="scroll-mt-24 border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]"
+     className="glass-section scroll-mt-24 border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]"
     >
      <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
-     <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+     <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <SectionHeading
             title="Recent works"
@@ -92,7 +92,7 @@ export default function Work() {
         </div>
       </div>
 
-     <Reveal className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
+     <Reveal className="mt-4 grid gap-3 sm:mt-8 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
         {featured.map((project) => (
           <div key={project.title}>
             <ProjectCard project={project} />
@@ -101,7 +101,7 @@ export default function Work() {
       </Reveal>
 
       <Reveal>
-       <div className="mt-6 flex flex-wrap items-center gap-4">
+       <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-4">
           <Button href="/work/" variant="outline">
             All works
           </Button>

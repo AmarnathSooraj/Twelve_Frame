@@ -64,7 +64,7 @@ title="White-label AI video for marketing agencies"
         </Button>
       </PageHeader>
 
-     <section className="border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+     <section className="glass-section border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
        <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           <Reveal>
             <h2 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.045em] text-ink`}>
@@ -72,14 +72,14 @@ title="White-label AI video for marketing agencies"
             </h2>
           </Reveal>
 
-         <Reveal className="mt-6 grid gap-3 sm:grid-cols-2" stagger={0.08}>
+         <Reveal className="mt-4 sm:mt-6 grid gap-3 sm:grid-cols-2" stagger={0.08}>
             {steps.map((step) => (
               <div key={step.title}>
-               <div className="glass-soft flex h-full flex-col rounded-2xl p-5 sm:p-5">
+               <div className="glass-soft glass-hover flex h-full flex-col rounded-2xl p-5 sm:p-5">
                   <span className={`font-mono ${fontSize.xs} uppercase tracking-[0.22em] text-teal/70`}>
                     
                   </span>
-                 <h3 className={`mt-4 font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
+                 <h3 className={`mt-2.5 sm:mt-4 font-display ${fontSize['2xl']} font-medium tracking-[-0.04em] text-ink`}>
                     {step.title}
                   </h3>
                  <p className={`mt-3 ${fontSize.sm} leading-relaxed text-ink/60`}>{step.body}</p>
@@ -88,12 +88,12 @@ title="White-label AI video for marketing agencies"
             ))}
           </Reveal>
 
-         <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-10">
+         <div className="mt-8 grid gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
             <Reveal className="lg:col-span-4">
               <h2 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.045em] text-ink`}>
                 Good fits
               </h2>
-             <p className={`mt-4 max-w-sm ${fontSize.sm} leading-relaxed text-ink/45`}>
+             <p className={`mt-2.5 sm:mt-4 max-w-sm ${fontSize.sm} leading-relaxed text-ink/45`}>
                 Agencies that already sell the work and need a production partner behind it.
               </p>
             </Reveal>
@@ -114,7 +114,7 @@ title="White-label AI video for marketing agencies"
           </div>
 
           <Reveal>
-           <div className="mt-10 grid gap-6 rounded-2xl border border-teal/20 bg-teal/[0.035] p-5 sm:p-6 lg:grid-cols-12 lg:items-center">
+           <div className="mt-10 glass-soft glass-hover grid gap-4 sm:gap-6 rounded-2xl p-5 sm:p-6 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
                 <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-teal/70`}>
                   Proof, on request

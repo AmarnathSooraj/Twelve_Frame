@@ -62,7 +62,7 @@ title="Terms of business"
         image="/media/mars-opposition.jpg"
       />
 
-     <section className="border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
+     <section className="glass-section border-t border-ink/10 px-6 py-12 sm:px-8 sm:py-[60px] lg:px-0 lg:py-[72px]">
        <div className="lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           <div>
             <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.18em] text-ink/35`}>
@@ -70,7 +70,7 @@ title="Terms of business"
             </p>
           </div>
 
-         <div className="mt-5 border-t border-ink/15">
+         <div className="mt-3 sm:mt-5 border-t border-ink/15">
             {terms.map((term) => (
               <div key={term.title}>
                <div className="grid gap-2 border-b border-ink/10 py-4 sm:grid-cols-12 sm:gap-6">
@@ -84,7 +84,7 @@ title="Terms of business"
           </div>
 
           <div>
-           <p className={`mt-5 ${fontSize.sm} leading-relaxed text-ink/45`}>
+           <p className={`mt-3 sm:mt-5 ${fontSize.sm} leading-relaxed text-ink/45`}>
               Questions about a project? Email{' '}
              <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center text-ink/75 underline decoration-ink/20 underline-offset-4 hover:text-teal">
                 {site.displayEmail}

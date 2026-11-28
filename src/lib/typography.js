@@ -26,6 +26,7 @@ export const fontSize = {
   'sm:3xl': 'sm:text-3xl',
   'sm:4xl': 'sm:text-4xl',
   'md:md': 'md:text-md',
+  'lg:base': 'lg:text-base',
   'lg:lg': 'lg:text-lg',
   'lg:4xl': 'lg:text-4xl',
   'lg:5xl': 'lg:text-5xl',

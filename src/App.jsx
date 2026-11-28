@@ -42,14 +42,14 @@ const routes = {
 
 function Shell() {
   return (
-   <div className="relative min-h-screen bg-ground text-ink">
+   <div className="relative min-h-screen text-ink">
       <a
         href="#main"
        className={`sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-teal focus:px-4 focus:py-2 focus:font-mono ${fontSize['focus:xs']} focus:uppercase focus:tracking-[0.16em] focus:text-ground`}
       >
         Skip to content
       </a>
-      <div className="relative overflow-clip rounded-xl bg-primary ring-1 ring-ink/10">
+      <div className="app-shell relative overflow-clip rounded-xl">
         <Navbar />
         <PageTransition>
           {(displayPath) => {

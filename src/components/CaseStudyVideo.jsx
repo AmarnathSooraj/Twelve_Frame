@@ -3,13 +3,13 @@ import { fontSize } from '../lib/typography'
 
 export default function CaseStudyVideo({ src, poster, label }) {
   return (
-    <figure className="overflow-hidden rounded-2xl border border-ink/10 bg-black/40">
+    <figure className="glass-soft overflow-hidden rounded-2xl">
       <video
         controls
         playsInline
         preload="metadata"
         poster={poster}
-        className="aspect-video w-full bg-black object-cover"
+        className="aspect-video w-full bg-ground/60 object-cover"
       >
         <source src={src} />
       </video>

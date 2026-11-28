@@ -23,8 +23,7 @@ export default function SectionHeading({
 
       {description ? (
         <p
-         className={`mt-4 max-w-xl text-pretty ${fontSize.sm} leading-relaxed ${fontSize['sm:lg']} ${light ? 'text-ink/70' : 'text-ink/55'
-            }`}
+         className={`mt-2.5 sm:mt-4 max-w-xl text-pretty ${fontSize.sm} leading-relaxed ${fontSize['sm:lg']} ${light ? 'text-ink/70' : 'text-ink/55' }`}
         >
           {description}
         </p>

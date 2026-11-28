@@ -18,7 +18,7 @@ const needs = [
 ]
 
 const fieldClass =
-  `mt-2 w-full border border-ink/15 bg-ground/40 px-4 py-3 ${fontSize.base} text-ink outline-none transition-colors placeholder:text-ink/25 focus:border-teal`
+  `mt-2 w-full rounded-lg border border-ink/10 bg-ink/[0.03] px-4 py-3 ${fontSize.base} text-ink outline-none backdrop-blur-md transition-colors placeholder:text-ink/25 hover:border-ink/20 focus:border-teal/50 focus:bg-teal/[0.04]`
 
 export default function ContactPage() {
   const [sent, setSent] = useState(false)
@@ -65,12 +65,12 @@ title="Tell us about your project"
         image="/media/zeropath.jpg"
       />
 
-     <section className="border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
-       <div className="grid gap-8 lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:grid-cols-12 lg:gap-10 lg:px-10">
+     <section className="glass-section border-t border-ink/10 px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
+       <div className="grid gap-5 sm:gap-8 lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:grid-cols-12 lg:gap-10 lg:px-10">
           <Reveal className="lg:col-span-7">
             {sent ? (
               <div>
-               <div className="rounded-2xl border border-teal/25 bg-teal/[0.04] p-5 sm:p-6">
+               <div className="glass-soft rounded-2xl p-5 sm:p-6">
                   <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-teal/70`}>
                     Message ready
                   </p>
@@ -92,7 +92,7 @@ title="Tell us about your project"
                   <button
                     type="button"
                     onClick={() => setSent(false)}
-                   className={`mt-4 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/50 transition-colors hover:text-teal`}
+                   className={`mt-2.5 sm:mt-4 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/50 transition-colors hover:text-teal`}
                   >
                     Send another message
                   </button>
@@ -100,7 +100,7 @@ title="Tell us about your project"
               </div>
             ) : (
               <div>
-               <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
+               <form onSubmit={handleSubmit} className="grid gap-4 sm:gap-5 sm:grid-cols-2">
                   <label className={`block ${fontSize.sm} text-ink/70`}>
                     Your name
                     <input name="name" type="text" required autoComplete="name" className={fieldClass} />
@@ -129,7 +129,7 @@ title="Tell us about your project"
                         Choose one
                       </option>
                       {needs.map((need) => (
-                        <option key={need} value={need} className="bg-primary">
+                        <option key={need} value={need} className="bg-[#0C1F27]/95">
                           {need}
                         </option>
                       ))}
@@ -144,7 +144,7 @@ title="Tell us about your project"
                  <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
                     <button
                       type="submit"
-                     className={`group inline-flex items-center gap-3 bg-teal px-6 py-3.5 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ground transition-colors duration-300 hover:bg-ink`}
+                     className={`glass glass-teal group inline-flex items-center gap-3 rounded-2xl px-6 py-3.5 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-teal transition-colors duration-300 hover:text-ink`}
                     >
                       Send
                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -160,8 +160,8 @@ title="Tell us about your project"
 
           <Reveal as="aside" className="lg:col-span-5">
             <div>
-              <div className="border-t border-ink/15">
-               <div className="border-b border-ink/10 py-4">
+              <div className="glass-soft rounded-2xl px-5 py-1">
+               <div className="border-b border-ink/[0.08] py-4 last:border-b-0">
                   <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>
                     Rather talk?
                   </p>
@@ -172,14 +172,14 @@ title="Tell us about your project"
                     href={site.calendly}
                     target="_blank"
                     rel="noreferrer"
-                   className="mt-4"
+                   className="mt-2.5 sm:mt-4"
                     variant="outline"
                   >
                     Book a 20-minute call
                   </Button>
                 </div>
 
-               <div className="border-b border-ink/10 py-4">
+               <div className="border-b border-ink/[0.08] py-4 last:border-b-0">
                   <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>
                     WhatsApp
                   </p>
@@ -195,7 +195,7 @@ title="Tell us about your project"
                   )}
                 </div>
 
-               <div className="border-b border-ink/10 py-4">
+               <div className="border-b border-ink/[0.08] py-4 last:border-b-0">
                   <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>
                     Email
                   </p>
@@ -217,7 +217,7 @@ title="Tell us about your project"
                 </div>
               </div>
 
-             <p className={`mt-4 ${fontSize.sm} leading-relaxed text-ink/40`}>
+             <p className={`mt-2.5 sm:mt-4 ${fontSize.sm} leading-relaxed text-ink/40`}>
                 Prefer to see the work first?{' '}
                <Link href="/work/" className="inline-flex min-h-11 items-center text-ink/65 underline decoration-ink/20 underline-offset-4 hover:text-teal">
                   Start there

@@ -17,11 +17,11 @@ const facts = [
 function Block({ title, children }) {
   return (
     <div>
-     <section className="border-t border-ink/10 pt-8 sm:pt-10 lg:pt-12">
+     <section className="glass-section border-t border-ink/10 pt-8 sm:pt-10 lg:pt-12">
         <h2 className={`font-display ${fontSize['2xl']} font-medium leading-tight tracking-[-0.04em] text-ink`}>
           {title}
         </h2>
-       <div className={`mx-auto mt-4 max-w-6xl space-y-3 text-pretty ${fontSize.sm} leading-relaxed text-ink/65 ${fontSize['sm:lg']}`}>
+       <div className={`mx-auto mt-2.5 sm:mt-4 max-w-6xl space-y-2.5 sm:space-y-3 text-pretty ${fontSize.sm} leading-relaxed text-ink/65 ${fontSize['sm:lg']}`}>
           {children}
         </div>
       </section>
@@ -56,8 +56,8 @@ title="A dinosaur film for a small-town solar business in Tamil Nadu"
         image="/media/mars-opposition.jpg"
       />
 
-     <section className="px-6 pb-12 sm:px-8 sm:pb-14 lg:px-0 lg:pb-16">
-       <div className="mx-auto grid w-full gap-6 border-y border-ink/10 py-5 sm:grid-cols-4 sm:py-6 lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
+     <section className="glass-section px-6 pb-12 sm:px-8 sm:pb-14 lg:px-0 lg:pb-16">
+       <div className="mx-auto grid w-full gap-4 sm:gap-6 border-y border-ink/10 py-5 sm:grid-cols-4 sm:py-6 lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           {facts.map((fact) => (
             <div key={fact.label}>
               <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.2em] text-ink/35`}>
