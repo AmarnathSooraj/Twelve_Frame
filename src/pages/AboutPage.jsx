@@ -56,15 +56,15 @@ function Portrait({ src, name }) {
   )
 }
 
-function Person({ name, role, photo, linkedin, linkedinLabel, children }) {
+function Person({ name, role, photo, linkedin, linkedinLabel, proseClassName = '', children }) {
   return (
-   <article className="grid gap-6 rounded-2xl border border-ink/10 bg-ink/[0.02] p-5 transition-colors duration-300 hover:border-teal/30 md:grid-cols-[4rem_1fr] md:gap-6 md:p-6 lg:grid-cols-[5rem_1fr]">
+   <article className="glass-soft grid gap-6 rounded-2xl p-5 transition-colors duration-300 hover:border-teal/30 md:grid-cols-[4rem_1fr] md:gap-6 md:p-6 lg:grid-cols-[5rem_1fr]">
       <Portrait src={photo} name={name} />
       <div>
         <h3 className={`font-display ${fontSize['2xl']} font-medium tracking-[-0.035em] text-ink ${fontSize['sm:3xl']}`}>
           {name} · {role}
         </h3>
-       <div className={`mt-3 space-y-3 text-pretty ${fontSize.lg} leading-relaxed text-ink/65 ${fontSize['sm:xl']}`}>
+       <div className={`mt-3 space-y-3 text-pretty ${proseClassName || `${fontSize.lg} leading-relaxed text-ink/65 ${fontSize['sm:xl']}`}`}>
           {children}
         </div>
         {linkedin ? (
@@ -187,6 +187,7 @@ export default function AboutPage() {
                 photo={site.founderPhoto}
                 linkedin={site.founderLinkedIn}
                 linkedinLabel={`${site.founder} on LinkedIn`}
+                proseClassName={`${fontSize.base} leading-relaxed text-ink/65 ${fontSize['sm:lg']}`}
               >
                 <p>
                   Bijesh spent eight years at a YouTube channel with over a million subscribers,
