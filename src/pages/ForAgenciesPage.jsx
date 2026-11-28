@@ -75,7 +75,7 @@ title="White-label AI video for marketing agencies"
          <Reveal className="mt-6 grid gap-3 sm:grid-cols-2" stagger={0.08}>
             {steps.map((step) => (
               <div key={step.title}>
-               <div className="flex h-full flex-col rounded-2xl border border-ink/10 p-5 sm:p-5">
+               <div className="glass-soft flex h-full flex-col rounded-2xl p-5 sm:p-5">
                   <span className={`font-mono ${fontSize.xs} uppercase tracking-[0.22em] text-teal/70`}>
                     
                   </span>

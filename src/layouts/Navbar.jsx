@@ -74,7 +74,7 @@ export default function Navbar() {
      <header className="sticky top-0 z-50">
         <div
           aria-hidden="true"
-         className={`pointer-events-none absolute inset-0 border-b bg-primary/95 transition-[translate,opacity,border-color] duration-500 ease-out lg:bg-primary/90 lg:backdrop-blur-xl ${solid ? 'translate-y-0 border-ink/10 opacity-100' : '-translate-y-full border-transparent opacity-0'
+         className={`pointer-events-none absolute inset-0 border-b transition-[translate,opacity,border-color,background-color] duration-500 ease-out ${solid ? 'translate-y-0 border-ink/10 bg-primary/55 opacity-100 backdrop-blur-2xl backdrop-saturate-150' : '-translate-y-full border-transparent bg-transparent opacity-0'
             }`}
         />
 
@@ -146,7 +146,7 @@ export default function Navbar() {
         inert={!open}
         aria-hidden={!open}
         aria-label="Mobile menu"
-        className={`fixed inset-0 z-40 overflow-y-auto bg-primary outline-none transition-opacity duration-300 lg:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'
+        className={`fixed inset-0 z-40 overflow-y-auto bg-primary/90 backdrop-blur-2xl outline-none transition-opacity duration-300 lg:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'
           }`}
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">

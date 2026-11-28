@@ -39,7 +39,7 @@ export default function Process() {
         <Reveal as="ol" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5" stagger={0.08}>
           {steps.map((step, index) => (
             <li key={step.title} className="h-full">
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-ground/25 p-5 transition-colors duration-300 hover:border-teal/30 hover:bg-teal/[0.04] sm:p-5">
+              <article className="glass-soft group relative flex h-full flex-col overflow-hidden rounded-2xl p-5 transition-colors duration-300 hover:border-teal/30 hover:bg-teal/[0.04] sm:p-5">
                 <div className="flex items-start justify-between gap-3">
                   <span
                     className={`font-display ${fontSize['3xl']} font-medium leading-none tracking-[-0.06em] text-teal/25 transition-colors duration-300 group-hover:text-teal/45`}
