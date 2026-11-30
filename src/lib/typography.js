@@ -20,6 +20,7 @@ export const fontSize = {
 
   // Literal variant utilities used by the site.
   'focus:xs': 'focus:text-xs',
+  'sm:base': 'sm:text-base',
   'sm:lg': 'sm:text-lg',
   'sm:xl': 'sm:text-xl',
   'sm:2xl': 'sm:text-2xl',

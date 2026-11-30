@@ -34,7 +34,7 @@ const organization = {
   legalName: site.legalName,
   url: site.url,
   email: site.email,
-  logo: `${site.url}/favicon.svg`,
+  logo: `${site.url}/media/twelveframe-logo-horizontal-on-dark.png`,
   description:
     'AI video production studio making ads, product videos, social reels and explainers for brands and agencies.',
   address: {

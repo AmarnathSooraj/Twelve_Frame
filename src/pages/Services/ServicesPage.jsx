@@ -59,7 +59,7 @@ title="AI video production services"
                     <h2 className={`font-display ${fontSize.xl} font-medium leading-tight tracking-[-0.04em] text-ink ${fontSize['sm:2xl']}`}>
                       {service.title}
                     </h2>
-                   <p className={`mt-3 max-w-md ${fontSize.xs} leading-relaxed text-ink/65`}>
+                   <p className={`mt-3 max-w-md ${fontSize.xs} leading-relaxed text-ink/65 ${fontSize['sm:base']}`}>
                       {service.short}
                     </p>
                    <div className={`mt-2.5 sm:mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink/10 pt-3 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/40`}>

@@ -38,7 +38,7 @@ export default function PageHeader({
        className="pointer-events-none absolute -right-24 top-10 hidden h-56 w-56 rounded-full bg-teal/10 blur-[70px] sm:block"
       />
       <div
-       className={`relative mx-auto w-full px-6 pb-14 sm:px-8 sm:pb-12 lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10 lg:pb-14 ${image ? 'pt-32 sm:pt-40 lg:pt-44' : 'pt-24 sm:pt-28 lg:pt-32'} ${className}`}
+       className={`relative mx-auto w-full px-6 pb-20 sm:px-8 sm:pb-12 lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10 lg:pb-14 ${image ? 'pt-56 sm:pt-40 lg:pt-44' : 'pt-24 sm:pt-28 lg:pt-32'} ${className}`}
       >
        <div className="grid gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
           <ContentTag className="min-w-0 lg:col-span-8">

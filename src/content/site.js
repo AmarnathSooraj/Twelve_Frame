@@ -52,13 +52,13 @@ export const isPlaceholder = (value) =>
   typeof value === 'string' && /\[[^\]]+\]/.test(value)
 
 export const navLinks = [
-  { label: 'Works', href: '/work/' },
-  { label: 'Services', href: '/services/' },
-  { label: 'Pricing', href: '/pricing/' },
   { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
   { label: 'FAQ', href: '/faq/' },
   { label: 'For agencies', href: '/for-agencies/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Pricing', href: '/pricing/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Works', href: '/work/' },
 ]
 
 export const footerLinks = [

@@ -126,8 +126,8 @@ export default function AboutPage() {
      <div className="glass-section px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
        <div className="space-y-12 sm:space-y-14 lg:space-y-16 lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
           <Reveal>
-           <article className="glass-soft glass-hover flex items-start gap-4 rounded-2xl p-5 sm:gap-8 sm:p-6">
-              <figure className="w-32 shrink-0 sm:w-64 lg:w-96">
+           <article className="glass-soft glass-hover flex flex-col items-start gap-4 rounded-2xl p-5 sm:flex-row sm:items-start sm:gap-8 sm:p-6">
+              <figure className="w-full shrink-0 sm:w-64 lg:w-96">
                 <img
                   src="/media/twelveframe2.png"
                   alt="Twelve frames of a galloping horse, after Eadweard Muybridge's 1878 sequence"
@@ -135,7 +135,7 @@ export default function AboutPage() {
                   height={883}
                   loading="lazy"
                   decoding="async"
-                  className="h-auto w-full glass-soft rounded-lg"
+                  className="aspect-[1024/883] w-full rounded-lg object-cover glass-soft"
                 />
                 <figcaption className={`mt-2 font-mono ${fontSize.xs} uppercase leading-snug tracking-[0.12em] text-ink/30`}>
                   Twelve frames · Palo Alto, 1878

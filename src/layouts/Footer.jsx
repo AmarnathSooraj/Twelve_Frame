@@ -2,7 +2,6 @@ import { ArrowUp, ArrowUpRight, MapPin } from 'lucide-react'
 import { Link } from '../lib/router'
 import { legalLinks, site } from '../content/site'
 import { fontSize } from '../lib/typography'
-import LogoMark from '../components/LogoMark'
 
 const columns = [
   {
@@ -54,19 +53,20 @@ export default function Footer() {
   return (
     <footer className="glass-section px-6 py-12 sm:px-8 lg:px-10 lg:py-16">
       <div className="mx-auto w-full max-w-[1440px]">
-        <div className="grid gap-10 md:grid-cols-3 md:gap-10">
-          <div>
+        <div className="grid justify-items-center gap-10 md:grid-cols-3 md:gap-10">
+          <div className="flex flex-col items-start">
             <Link
               href="/"
-              className="inline-flex items-center gap-3"
+              className="inline-flex items-center"
               aria-label="Twelve Frame Studio home"
             >
-              <span className="glass grid h-10 w-10 shrink-0 place-items-center rounded-lg">
-                <LogoMark className="h-6 w-6" />
-              </span>
-              <span className={`font-display ${fontSize.lg} font-medium text-ink`}>
-                Twelve Frame Studio
-              </span>
+              <img
+                src="/media/twelveframe-logo-horizontal-on-dark.png"
+                alt=""
+                width={2400}
+                height={470}
+                className="h-11 w-auto sm:h-12"
+              />
             </Link>
 
             <p className={`mt-2.5 sm:mt-4 max-w-xs text-pretty ${fontSize.sm} leading-relaxed text-ink/55`}>
@@ -82,7 +82,7 @@ export default function Footer() {
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
 
-            <p className={`mt-3 inline-flex items-center gap-2 font-mono ${fontSize.xs} uppercase tracking-[0.12em] text-ink/40`}>
+            <p className={`mt-3 flex items-center gap-2 font-mono ${fontSize.xs} uppercase tracking-[0.12em] text-ink/40`}>
               <MapPin className="h-3.5 w-3.5" />
               {site.city}, India
             </p>
@@ -111,7 +111,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-ink/[0.08] pt-6 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col items-center justify-center gap-4 border-t border-ink/[0.08] pt-6">
           <div>
             <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.12em] text-ink/40`}>
               © {new Date().getFullYear()} {site.legalName}. All rights reserved.

@@ -45,6 +45,22 @@ for (const { path, name } of routes) {
   })
 }
 
+test('image page headers are taller on mobile', async ({ page }) => {
+  await page.goto('/services/')
+
+  const metrics = await page.evaluate(() => {
+    const header = document.querySelector('#main header')
+    const inner = header.querySelector('div.relative.mx-auto')
+    return {
+      topPadding: Number.parseFloat(getComputedStyle(inner).paddingTop),
+      height: header.getBoundingClientRect().height,
+    }
+  })
+
+  expect(metrics.topPadding).toBeGreaterThanOrEqual(160)
+  expect(metrics.height).toBeGreaterThanOrEqual(440)
+})
+
 test('page sections share one flat background colour', async ({ page }) => {
   for (const { path } of routes) {
     await page.goto(path)
@@ -178,6 +194,41 @@ test('desktop keeps the original type scale', async ({ page }) => {
 
   expect(tokens.xs).toBe(`${desktopSizes.xs}px`)
   expect(tokens.sm).toBe(`${desktopSizes.sm}px`)
+})
+
+test('service card descriptions stay readable on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/services/')
+
+  const sizes = await page
+    .locator('#main section a[href^="/services/"] p')
+    .evaluateAll((elements) =>
+      elements.map((element) => Number.parseFloat(getComputedStyle(element).fontSize)),
+    )
+
+  expect(sizes.length).toBe(4)
+  for (const size of sizes) {
+    expect(size, 'service card description is too small').toBeGreaterThanOrEqual(16)
+  }
+})
+
+test('footer contact details stay left-aligned on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/services/')
+
+  const metrics = await page.evaluate(() => {
+    const column = document.querySelector('footer div > div > div')
+    const email = column.querySelector('a[href^="mailto:"]')
+    const place = [...column.querySelectorAll('p')].find((p) => p.textContent.includes('India'))
+    const box = (element) => element.getBoundingClientRect()
+    return {
+      offset: box(place).left - box(column).left,
+      gap: box(place).top - box(email).bottom,
+    }
+  })
+
+  expect(Math.abs(metrics.offset), 'footer place is indented').toBeLessThanOrEqual(1)
+  expect(metrics.gap, 'footer place sits beside the email').toBeGreaterThanOrEqual(0)
 })
 
 test('form controls are large enough to avoid iOS zoom', async ({ page }) => {

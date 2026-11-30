@@ -45,7 +45,7 @@ export default function Accordion({ items, defaultOpen = -1, headingLevel = 'h3'
               role="region"
               aria-labelledby={buttonId}
               aria-hidden={!open}
-              className={`grid transition-all duration-300 ease-out ${
+              className={`grid transition-[grid-template-rows,opacity] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
               }`}
             >

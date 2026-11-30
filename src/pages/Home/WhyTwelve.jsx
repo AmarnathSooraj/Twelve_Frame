@@ -15,7 +15,7 @@ export default function WhyTwelve() {
 
        <Reveal>
         <article className="glass-soft glass-hover mt-4 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-start sm:gap-8 sm:p-6">
-          <figure className="w-32 shrink-0 sm:w-64 lg:w-96">
+          <figure className="w-full shrink-0 sm:w-64 lg:w-96">
             <img
               src="/media/twelveframe2.png"
               alt="Twelve frames of a galloping horse, after Eadweard Muybridge's 1878 sequence"
@@ -23,7 +23,7 @@ export default function WhyTwelve() {
               height={883}
               loading="lazy"
               decoding="async"
-              className="h-auto w-full rounded-lg border border-ink/10 bg-ink/[0.03]"
+              className="aspect-[1024/883] w-full rounded-lg border border-ink/10 bg-ink/[0.03] object-cover"
             />
             <figcaption className={`mt-2 font-mono ${fontSize.xs} uppercase leading-snug tracking-[0.12em] text-ink/30`}>
               Twelve frames · Palo Alto, 1878

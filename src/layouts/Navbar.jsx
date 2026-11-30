@@ -80,15 +80,14 @@ export default function Navbar() {
         />
 
        <div className="relative flex h-16 items-center justify-between gap-4 sm:gap-6 px-6 sm:px-8 lg:mx-auto lg:h-[72px] lg:w-full lg:px-10 2xl:max-w-[1440px]">
-         <Link href="/" className="flex min-h-11 items-center gap-3" aria-label="Twelve Frame Studio home">
-            <span className="flex flex-col">
-              <span className={`font-mono ${fontSize.xs} uppercase leading-tight tracking-[0.18em] text-ink`}>
-                Twelve Frame Studio
-              </span>
-             <span className={`mt-1 font-mono ${fontSize.xs} uppercase tracking-[0.22em] text-ink/35`}>
-                AI video production
-              </span>
-            </span>
+         <Link href="/" className="flex min-h-11 items-center" aria-label="Twelve Frame Studio home">
+            <img
+              src="/media/twelveframe-logo-horizontal-on-dark.png"
+              alt=""
+              width={2400}
+              height={470}
+              className="h-10 w-auto sm:h-11"
+            />
           </Link>
 
          <nav className="hidden min-w-0 items-center gap-4 sm:gap-5 lg:flex" aria-label="Main">
@@ -141,7 +140,7 @@ export default function Navbar() {
         inert={!open}
         aria-hidden={!open}
         aria-label="Mobile menu"
-        className={`fixed inset-0 z-40 overflow-y-auto bg-primary/80 backdrop-blur-md outline-none transition-opacity duration-300 lg:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'
+        className={`fixed inset-0 z-40 overflow-y-auto bg-primary/80 backdrop-blur-md outline-none transition-opacity duration-300 ease-out lg:hidden ${open ? 'visible opacity-100' : 'pointer-events-none visible opacity-0'
           }`}
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -152,7 +151,8 @@ export default function Navbar() {
           </span>
         </div>
 
-       <div className="relative flex min-h-full flex-col px-6 pb-6 pt-24 sm:px-8 sm:pt-24 landscape:pt-14">
+       <div className={`relative flex min-h-full flex-col px-6 pb-6 pt-24 transition-[transform,opacity] duration-300 ease-out sm:px-8 sm:pt-24 landscape:pt-14 ${open ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+          }`}>
           <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.3em] text-ink/35`}>
             Menu — Index
           </p>
