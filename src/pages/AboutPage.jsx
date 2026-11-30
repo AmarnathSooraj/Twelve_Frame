@@ -135,7 +135,7 @@ export default function AboutPage() {
                   height={883}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[1024/883] w-full rounded-lg object-cover glass-soft"
+                  className="aspect-[1024/883] w-full object-cover"
                 />
                 <figcaption className={`mt-2 font-mono ${fontSize.xs} uppercase leading-snug tracking-[0.12em] text-ink/30`}>
                   Twelve frames · Palo Alto, 1878

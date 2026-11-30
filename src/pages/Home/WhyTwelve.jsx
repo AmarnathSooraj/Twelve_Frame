@@ -23,7 +23,7 @@ export default function WhyTwelve() {
               height={883}
               loading="lazy"
               decoding="async"
-              className="aspect-[1024/883] w-full rounded-lg border border-ink/10 bg-ink/[0.03] object-cover"
+              className="aspect-[1024/883] w-full object-cover"
             />
             <figcaption className={`mt-2 font-mono ${fontSize.xs} uppercase leading-snug tracking-[0.12em] text-ink/30`}>
               Twelve frames · Palo Alto, 1878

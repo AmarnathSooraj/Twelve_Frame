@@ -93,22 +93,24 @@ export default function Footer() {
             ) : null}
           </div>
 
-          {columns.map((column) => (
-            <section key={column.title}>
-              <h2 className={`font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/40`}>
-                {column.title}
-              </h2>
-              <ul className="mt-3">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <FooterLink href={link.href} external={link.external}>
-                      {link.label}
-                    </FooterLink>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+          <div className="flex w-full justify-center gap-10 md:contents">
+            {columns.map((column) => (
+              <section key={column.title}>
+                <h2 className={`font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/40`}>
+                  {column.title}
+                </h2>
+                <ul className="mt-3">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <FooterLink href={link.href} external={link.external}>
+                        {link.label}
+                      </FooterLink>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-center gap-4 border-t border-ink/[0.08] pt-6">
