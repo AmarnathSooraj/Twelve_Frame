@@ -113,31 +113,34 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-5 border-t border-ink/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-ink/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className={`font-mono ${fontSize.xs} uppercase tracking-[0.12em] text-ink/40`}>
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink/40 sm:text-xs">
               © {new Date().getFullYear()} {site.legalName}. All rights reserved.
             </p>
             {hasGstin ? (
-              <p className={`mt-1.5 font-mono ${fontSize.xs} tracking-[0.08em] text-ink/30`}>
+              <p className="mt-1.5 font-mono text-[11px] tracking-[0.08em] text-ink/30 sm:text-xs">
                 GSTIN {site.gstin}
               </p>
             ) : null}
           </div>
-          <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 font-mono ${fontSize.xs} uppercase tracking-[0.12em] text-ink/40`}>
-            {legalLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="inline-flex min-h-6 items-center transition-colors hover:text-ink"
-              >
-                {link.label}
-              </Link>
-            ))}
+
+          <div className="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/40 sm:justify-end sm:gap-6 sm:text-xs">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              {legalLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="inline-flex min-h-6 items-center transition-colors hover:text-ink"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="group inline-flex min-h-6 items-center gap-2 transition-colors hover:text-ink"
+              className="group inline-flex min-h-6 shrink-0 items-center gap-2 transition-colors hover:text-ink"
               aria-label="Back to top"
             >
               Back to top

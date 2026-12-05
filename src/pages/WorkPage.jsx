@@ -18,7 +18,7 @@ function ProjectTile({ project }) {
         src={project.video}
         poster={project.media}
         label={`${project.title} — ${project.kind}`}
-        className="aspect-[4/5]"
+        className="aspect-[9/10] sm:aspect-[4/5]"
         controls
         videoClassName="absolute inset-0 h-full w-full object-cover opacity-75 transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05] group-hover:opacity-90"
         controlsClassName="absolute right-4 top-4 z-20"
