@@ -32,22 +32,12 @@ export default function WhyTwelve() {
           <div className={`min-w-0 flex-1 space-y-3 sm:space-y-4 text-pretty ${fontSize.sm} leading-relaxed text-ink/65 ${fontSize['sm:lg']}`}>
             <p>
               In 1878, Eadweard Muybridge lined up 12 cameras along a racetrack to photograph a
-              galloping horse. Those 12 frames showed, for the first time, what a horse&rsquo;s
-              legs really do at full gallop, and they were one of the first steps toward the
-              movies.
+              galloping horse. Those 12 frames revealed what the eye couldn&rsquo;t catch and became
+              one of the first steps toward the movies.
             </p>
             <p>
-              Today we run a small studio in Pune: a filmmaker shaping the shots and a marketer
-              shaping the message. Every project starts with a still frame you approve, so the
-              idea is settled before we animate a second of it.
-            </p>
-            <p>
-              We check the result frame by frame for the details AI tends to miss — hands, faces,
-              text and logos — so the finished video feels intentional rather than generated.
-            </p>
-            <p>
-              We use new tools, but the job is the same one: frame by frame, make something
-              people want to watch.
+              We took our name from those frames. The tools have changed since 1878, but the work
+              hasn&rsquo;t: decide what each frame needs to show, and make sure it shows it.
             </p>
             <Link
               href="/about/"

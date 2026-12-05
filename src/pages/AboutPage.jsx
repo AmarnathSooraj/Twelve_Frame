@@ -37,7 +37,7 @@ function Portrait({ src, name }) {
     .slice(0, 2)
 
   return (
-    <div className="relative aspect-[4/5] w-full max-w-[3.5rem] overflow-hidden glass-soft rounded-xl sm:max-w-[4rem] md:max-w-none">
+    <div className="relative aspect-[4/5] w-32 shrink-0 overflow-hidden rounded-xl glass-soft sm:w-40 md:w-full">
       {!failed && src ? (
         <img
           src={src}
@@ -45,7 +45,7 @@ function Portrait({ src, name }) {
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-top"
         />
       ) : (
         <div className={`flex h-full items-center justify-center font-display ${fontSize['4xl']} font-medium text-ink/25`}>
@@ -58,13 +58,13 @@ function Portrait({ src, name }) {
 
 function Person({ name, role, photo, linkedin, linkedinLabel, children }) {
   return (
-   <article className="glass-soft glass-hover grid gap-4 sm:gap-6 rounded-2xl p-5 md:grid-cols-[4rem_1fr] md:gap-6 md:p-6 lg:grid-cols-[5rem_1fr]">
+    <article className="glass-soft glass-hover grid gap-5 rounded-2xl p-5 sm:p-6 md:grid-cols-[200px_minmax(0,1fr)] md:items-start md:gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8">
       <Portrait src={photo} name={name} />
-      <div>
+      <div className="min-w-0">
         <h3 className={`font-display ${fontSize.xl} font-medium tracking-[-0.035em] text-ink ${fontSize['sm:2xl']}`}>
           {name} · {role}
         </h3>
-       <div className={`mt-3 space-y-2.5 sm:space-y-3 text-pretty ${fontSize.base} leading-relaxed text-ink/65 ${fontSize['sm:lg']}`}>
+        <div className={`mt-3 space-y-2.5 sm:space-y-3 text-pretty ${fontSize.base} leading-relaxed text-ink/65 ${fontSize['sm:lg']}`}>
           {children}
         </div>
         {linkedin ? (
@@ -72,10 +72,10 @@ function Person({ name, role, photo, linkedin, linkedinLabel, children }) {
             href={linkedin}
             target={linkedin.startsWith('http') ? '_blank' : undefined}
             rel={linkedin.startsWith('http') ? 'noreferrer' : undefined}
-           className={`group mt-2.5 sm:mt-4 inline-flex items-center gap-2 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/45 transition-colors hover:text-teal`}
+            className={`group mt-4 inline-flex items-center gap-2 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/45 transition-colors hover:text-teal`}
           >
             <span className="link-draw">{linkedinLabel}</span>
-           <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         ) : null}
       </div>
@@ -125,53 +125,6 @@ export default function AboutPage() {
 
      <div className="glass-section px-6 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-0 lg:pb-20">
        <div className="space-y-12 sm:space-y-14 lg:space-y-16 lg:mx-auto lg:w-full lg:max-w-[90%] 2xl:max-w-[1440px] lg:px-10">
-          <Reveal>
-           <article className="glass-soft glass-hover flex flex-col items-start gap-4 rounded-2xl p-5 sm:flex-row sm:items-start sm:gap-8 sm:p-6">
-              <figure className="w-full shrink-0 sm:w-64 lg:w-96">
-                <img
-                  src="/media/twelveframe2.png"
-                  alt="Twelve frames of a galloping horse, after Eadweard Muybridge's 1878 sequence"
-                  width={1024}
-                  height={883}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[1024/883] w-full object-cover"
-                />
-                <figcaption className={`mt-2 font-mono ${fontSize.xs} uppercase leading-snug tracking-[0.12em] text-ink/30`}>
-                  Twelve frames · Palo Alto, 1878
-                </figcaption>
-              </figure>
-               <div className={`min-w-0 flex-1 space-y-2.5 sm:space-y-3 text-pretty ${fontSize.base} leading-relaxed text-ink/65 ${fontSize['sm:lg']}`}>
-                  <p>
-                    In June 1878, the photographer Eadweard Muybridge set up 12 cameras beside a
-                    racetrack in Palo Alto, California. A horse called Sallie Gardner galloped past,
-                    tripping a thread at each camera, and 12 photographs came out a fraction of a
-                    second apart.
-                  </p>
-                  <p>
-                    For centuries, painters had shown galloping horses with their legs stretched out
-                    front and back. The 12 frames showed something else: at one moment all four
-                    hooves are off the ground, tucked under the body. Played in sequence, the frames
-                    moved. It was one of the first steps toward the cinema.
-                  </p>
-                  <p>
-                    We named the studio after those 12 frames. The tools have changed completely
-                    since 1878. The work hasn&rsquo;t: decide what each frame needs to show, and make
-                    sure it shows it.
-                  </p>
-                  <a
-                    href="https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion.jpg"
-                    target="_blank"
-                    rel="noreferrer"
-                   className={`group inline-flex items-center gap-2 font-mono ${fontSize.xs} uppercase tracking-[0.16em] text-ink/45 transition-colors hover:text-teal`}
-                  >
-                    <span className="link-draw">See the original sequence (public domain)</span>
-                   <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                </div>
-           </article>
-          </Reveal>
-
           <section>
             <Reveal>
               <h2 className={`font-display ${fontSize['3xl']} font-medium leading-tight tracking-[-0.045em] text-ink`}>

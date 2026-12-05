@@ -3,7 +3,6 @@ import Hero from './Hero'
 import Process from './Process'
 import Work from './Work'
 import WhyTwelve from './WhyTwelve'
-import FAQ from './FAQ'
 import CTA from './CTA'
 
 export default function HomePage() {
@@ -31,7 +30,6 @@ export default function HomePage() {
       <Process />
       {/* <AIVideo /> */}
       <WhyTwelve />
-      <FAQ />
       <CTA />
     </>
   )

@@ -86,7 +86,7 @@ export default function Navbar() {
               alt=""
               width={2400}
               height={470}
-              className="h-10 w-auto sm:h-11"
+              className="h-11 w-auto sm:h-12"
             />
           </Link>
 
